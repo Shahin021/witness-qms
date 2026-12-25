@@ -2,8 +2,9 @@
 
 Witness independently verifies **QMS Testnet 2** transactions, receipts, and end-of-block EIP-1186 state proofs against QMS post-quantum hybrid finality (**ML-DSA-44 + Ed25519**), entirely offline in Node.js or a browser — under a pinned trust anchor, without trusting an RPC provider's self-reported `finalized` tag.
 
-> **Status:** Technical release candidate `v0.4.0-rc.11` (frozen for QMS Builder Program Cohort II review).
-> **Live Demo:** `[PENDING DEPLOYMENT — Vercel URL will be inserted after owner approval]`
+> **Status:** Technical release candidate `v0.4.0-rc.11` (published pre-release for QMS Builder Program Cohort II review).
+> **Live Demo:** [https://witness-qms.vercel.app/](https://witness-qms.vercel.app/) ([Advanced Console](https://witness-qms.vercel.app/console/index.html))
+> **Release:** [`v0.4.0-rc.11`](https://github.com/Shahin021/witness-qms/releases/tag/v0.4.0-rc.11) (tag preserved at `80e7b74`)
 > **License:** [Apache-2.0](LICENSE) (`"private": true` in `package.json` to prevent accidental npm publication)
 > **Schema Version Note:** Wire/evidence schema constants (`TX_EVIDENCE_VERSION`, `STATE_PROOF_VERSION`, `EQUIVOCATION_EVIDENCE_VERSION`, `BUILDER_PACK_VERSION`, `GATEWAY_VERSION`, `PAYMENT_SDK_VERSION`) remain at `0.4.0-rc.5` independently of the `0.4.0-rc.11` release label.
 
@@ -41,6 +42,8 @@ npm run build:site
 npm test
 ```
 
+- **Live Demo (HTTPS):** Open [https://witness-qms.vercel.app/](https://witness-qms.vercel.app/) directly in your browser. For the developer console, use [https://witness-qms.vercel.app/console/index.html](https://witness-qms.vercel.app/console/index.html) (under Vercel's current `trailingSlash: false` setting, `/console/` redirects to `/console`, which breaks relative asset paths; the homepage button already links to `console/index.html`).
+- **Demo Video:** `witness-qms-v0.4.0-rc.11-live-demo.webm` (`57.8 s`, silent WebM recorded directly on the live HTTPS deployment; see [docs/DEMO_NARRATION_AND_SHOTLIST.md](docs/DEMO_NARRATION_AND_SHOTLIST.md)).
 - **Local preview:** `npm run preview:site` (serves `site/` strictly on `127.0.0.1` with an ephemeral port).
   - `site/index.html` — **Witness Proof Seal** homepage (hash-derived seal, optional expected tx hash binding, Alter/Restore tamper toggle, read-only EIP-6963 / EIP-1193 wallet lifecycle with passive reload restore and focus sync, offline watch-only mode, sanitized export).
   - `site/console/index.html` — **Advanced Developer Console** (Verify & Tamper Lab, State Proofs, Batch Verifier, opt-in Local Gateway & Index, SDK & CLI Docs).
@@ -131,7 +134,7 @@ Additional dry-run integration examples live in [examples/integrations/](example
 - **Full regression suite:** `npm test` (`115/115` passing — core, RC2–RC11 hardening, export security, wallet lifecycle)
 - **Deterministic double build:** `npm run build:site` produces identical SHA-256 digests for `site/seal.js` and `site/console/dist/witness.js` (unchanged from RC9/RC10)
 - **Manifest verification:** `npm run verify:manifests` (`root` and `builder-pack`)
-- **Browser wallet testing note:** Automated wallet checks and headless Microsoft Edge CDP QA use deterministic EIP-6963 mock providers. **Real MetaMask/Rabby browser-extension testing on the final HTTPS origin is tracked separately as `OWNER_REQUIRED`.**
+- **Browser wallet testing note:** Automated wallet checks and headless Microsoft Edge CDP QA use deterministic EIP-6963 mock providers. **Separately, on `2026-12-25`, the repository owner confirmed completing the real MetaMask smoke tests successfully on `https://witness-qms.vercel.app/`.** (Rabby was not separately reported.)
 
 ## Trust Assumptions & Explicit Limitations
 
@@ -165,7 +168,7 @@ Please review [SECURITY.md](SECURITY.md) before reporting vulnerabilities. Never
 - [Remediation Matrix](docs/REMEDIATION_MATRIX.md)
 - [Coverage Matrix](docs/COVERAGE_MATRIX.md)
 - [Test Evidence](docs/TEST_EVIDENCE.txt)
-- [Owner Wallet Smoke Checklist (`OWNER_REQUIRED`)](docs/OWNER_WALLET_SMOKE_CHECKLIST.md)
+- [Owner Wallet Smoke Checklist (MetaMask owner-confirmed)](docs/OWNER_WALLET_SMOKE_CHECKLIST.md)
 - [Builder Program Application Draft (Unsent)](docs/BUILDER_APPLICATION_DRAFT.md)
 - [Changelog](CHANGELOG.md)
 - [Contributing](CONTRIBUTING.md)

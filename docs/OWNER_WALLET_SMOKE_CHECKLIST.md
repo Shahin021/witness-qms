@@ -1,6 +1,15 @@
-# Owner Wallet Smoke Checklist — Real Extensions (`OWNER_REQUIRED`)
+# Owner Wallet Smoke Checklist — Real Extensions
 
-> **Status:** `OWNER_REQUIRED`. Automated QA tests **only** deterministic EIP-6963 mock providers and the no-extension fallback. No disposable MetaMask/Rabby extension profile is present in the automated test environment, so mock tests are **not** claimed as real extension tests.
+> **Status:** **Owner-confirmed PASSED for MetaMask** on `https://witness-qms.vercel.app/` (`2026-12-25`). Rabby was not separately reported.
+> Automated QA tests **only** deterministic EIP-6963 mock providers and the no-extension fallback, so owner-confirmed real extension results are tracked separately from automated mock/CDP results.
+
+## Completion Record
+
+- **Date:** `2026-12-25`
+- **Origin tested:** `https://witness-qms.vercel.app/` (`v0.4.0-rc.11`)
+- **Reported by:** Repository owner (`owner-confirmed`, not independently replayed inside the automated headless environment)
+- **Wallet tested:** Real MetaMask browser extension (passed)
+- **Not separately reported:** Rabby browser extension
 
 ## Safety Rules Before Starting
 

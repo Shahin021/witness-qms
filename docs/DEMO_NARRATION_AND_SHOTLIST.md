@@ -1,14 +1,24 @@
-# Witness Demo Narration & Shot List (105 Seconds — Recorded on `v0.4.0-rc.7`)
+# Witness Demo Narration & Shot List (Live `v0.4.0-rc.11` Recording)
 
-> **Recorded Demo Version Note:** `witness-rc7-demo.webm` (`1280×720`, VP8 WebM, `105.0 s`, `SHA-256: bfaeb99be14ff2a1d7106f3021bf3a1d6636dfec3dd5a7e9026a66099bcbf80e`) was recorded directly from **`v0.4.0-rc.7`** (real Microsoft Edge on loopback `127.0.0.1`). The current release is **`v0.4.0-rc.9`**, which applies only `rc.8` export sanitization and `rc.9` SDK patch fixes (cache/indexer verify-before-sanitize, `generateStateEvidencePack()` option forwarding, state proof cache snapshot sanitization) plus version labels (`RC9` / `v0.4.0-rc.9`), with zero UI redesign or workflow changes.
+## Primary Recording (`v0.4.0-rc.11` Live HTTPS Deployment)
 
-| Time | Scene | Visual Action | Narration |
+- **File:** `witness-qms-v0.4.0-rc.11-live-demo.webm`
+- **Source URL:** `https://witness-qms.vercel.app/` (Proof Seal) and `https://witness-qms.vercel.app/console/index.html` (Advanced Console)
+- **Format:** Silent WebM (`57.76 s`, `6,996,447` bytes)
+- **SHA-256:** `14e436404030896f08ab67698f69f55a9d6afd8d4ca943938fa30837bc5a1ced`
+- **Recorded:** `2026-12-25` (real browser session against the deployed production HTTPS site; no mocks or synthetic edits)
+
+| Approx. Time | Scene | Verified Visual Action | Suggested Voiceover |
 |---|---|---|---|
-| `00:00–00:12` | Title & Ready Seal | Approved white/black/orange Witness Proof Seal homepage in `READY` state with rotating seal and angled technology ribbon. | "Witness is independent transaction and state verification infrastructure backed by QMS hybrid post-quantum finality." |
-| `00:12–00:26` | Verify Genuine `#186` | Click **Try block 186**. Seal transitions to green `VERIFIED`; real local compute latency shown with all 5 checks passed. | "In under a second locally in the browser, Witness checks the pinned genesis key, ML-DSA-44 plus Ed25519 signatures, SSZ binding, header, transaction, and receipt proofs." |
-| `00:26–00:40` | Alter Byte & Tamper Persistence | Click **Alter one byte** (`INVALID` / `Altered proof rejected`). Edit expected tx hash — proof stays tampered and export stays disabled. | "Altering one byte rejects the proof immediately. Editing the expected hash preserves the tampered state and never silently restores the original proof." |
-| `00:40–00:52` | Restore & Strict `HASH_MISMATCH` | Click **Restore proof** (`VERIFIED`), then enter a mismatched expected hash (`Hash mismatch`, export disabled). | "Only explicit Restore proof returns the original evidence. When a valid proof does not match your expected hash, Witness flags Hash mismatch separately from forged finality." |
-| `00:52–01:04` | Console Verify & Tamper Lab | Open **Advanced console**. Auto-loaded `#186` (`TX_FINALIZED`) with explicit `Expectation Source` and 7-vector Tamper Lab. | "The Advanced Console separates file-supplied from user-supplied expectations, preserves your expected inputs during imports, and rejects all seven tamper vectors." |
-| `01:04–01:18` | State Proofs (`#5468`) | Switch to **State Proofs** and run **Genuine #5468 Contract + Storage**. | "Here, Witness verifies the genuine finalized QMS Deposit contract proof at block 5468, including bytecode hash and storage slots, marked historical only." |
-| `01:18–01:32` | Batch Verifier | Switch to **Batch Verifier**, run 4/4 genuine batch and 2/4 mixed valid/tampered batch. | "Bounded batch verification isolates individual failures without hiding valid siblings." |
-| `01:32–01:45` | Safe Exports & Summary | Closing card summarizing `96/96` tests, strict schema-allowlisted exports, zero external requests, and honest single-finalizer limits. | "Every export path strips unknown fields and secrets without altering authenticated bytes. Witness is offline-reproducible and ready for QMS Builder Program review." |
+| `00:00–00:06` | Proof Seal Ready | `https://witness-qms.vercel.app/` in `Ready to verify` state with the Witness Proof Seal and read-only `Connect wallet` control. | "Witness independently verifies QMS Testnet 2 transactions, receipts, and finalized state proofs directly in your browser under a pinned genesis trust anchor." |
+| `00:06–00:13` | Verify Genuine `#186` | Click **Try block 186 ↗**; seal turns green (`Transaction finalized`, `33.2 ms` local browser compute). | "Clicking Try block 186 runs ML-DSA-44 plus Ed25519 hybrid finality, SSZ binding, header, transaction, and receipt verification entirely locally." |
+| `00:13–00:20` | Tamper Rejection | Click **Alter one byte**; seal turns dark X (`Altered proof rejected`, `7.1 ms`, export disabled). | "Flipping a single byte fails closed immediately and disables export." |
+| `00:20–00:26` | Restore Proof | Click **Restore proof**; seal returns to green (`Transaction finalized`, `6.7 ms`). | "Only explicitly restoring the proof returns the original verified state." |
+| `00:26–00:33` | Advanced Console (`TX_FINALIZED`) | Follow **Advanced console ↗** to `/console/index.html`; genuine `#186` verifies cleanly (`35.9 ms`, `TX_FINALIZED`) with Tamper Lab visible. | "The Advanced Console exposes every cryptographic check, expectation source, and seven-vector Tamper Lab." |
+| `00:33–00:40` | Finalized State Proofs (`#5468`) | Open **State Proofs** and run **Genuine #5468 Contract + Storage** (`16.2 ms`, `end_of_block_state`). | "Witness verifies genuine finalized EIP-1186 contract bytecode and storage proofs at block 5468, clearly marked historical only." |
+| `00:40–00:46` | Batch Verifier (Genuine 4/4) | Open **Batch Verifier** and run **Run Genuine Fixture Batch (4 items)** (`4 valid, 0 invalid`). | "Bounded batch verification checks multiple proofs independently in the browser." |
+| `00:46–00:58` | Batch Verifier (Mixed 2/4) | Run **Run Mixed Valid + Tampered Batch (4 items)** (`2 valid, 2 invalid`; failures isolated cleanly). | "Mixed batches reject tampered and mismatched items without hiding valid siblings." |
+
+## Prior Archival Note
+
+An earlier silent demo recording (`witness-rc7-demo.webm`, `105.0 s`, `SHA-256: bfaeb99be14ff2a1d7106f3021bf3a1d6636dfec3dd5a7e9026a66099bcbf80e`) was captured offline on `v0.4.0-rc.7` and is superseded by the live `v0.4.0-rc.11` recording above.

@@ -54,3 +54,8 @@ No signing (`personal_sign`, `eth_sign*`), transfers (`eth_send*`), automatic ne
 
 - `QMS-Witness-v0.4.0-rc.9.zip` (`c4bfd769c2429b986524bb09b41bfd3176971cce9d6da2353ee2b6f3108569c5`) — untouched.
 - `Witness-RC9-Final-Review.zip` (`feefa8f57b0356da29ac4c71d201a52a42ec4fcb04200b9e99991841055012a7`) — untouched.
+
+## 6. Post-Deployment Owner Update (`v0.4.0-rc.11`, `2026-12-25`)
+
+- Automated verification above reflects unit/DOM mocks and Edge headless CDP mock providers only.
+- Separately, after deployment to `https://witness-qms.vercel.app/`, the repository owner confirmed completing real MetaMask browser extension smoke tests successfully (`owner-confirmed`). Rabby was not separately reported.

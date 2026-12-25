@@ -7,7 +7,7 @@ All notable changes to Witness are documented here. Wire/evidence schema version
 - **Fail-closed `walletSession.sync()`:** Connectivity and inconclusive RPC failures (`4100`, `4900`, `4901`, timeouts, internal errors) now immediately clear the displayed address, green QMS status, and event listeners.
 - **Fixed `finishChain()` vs. `sync()` race:** Unified monotonic `acctSeq` and `chainSeq` counters across events and validated `sync()` results so a delayed initial `eth_chainId` response (or late rejection) can never overwrite or wipe newer network state.
 - **Tests:** Added `test/v040-rc11-wallet-patch.test.mjs` (`115/115` total passing).
-- **Publication prep:** Licensed under **Apache-2.0** (`"private": true` preserved). Added public-ready `LICENSE`, `README.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `THIRD_PARTY_NOTICES.md`, `.gitignore`, and static `vercel.json`. Real MetaMask/Rabby RC11 extension smoke test remains `OWNER_REQUIRED`.
+- **Publication & live deployment (`2026-12-25`):** Licensed under **Apache-2.0** (`"private": true` preserved). Added public-ready `LICENSE`, `README.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `THIRD_PARTY_NOTICES.md`, `.gitignore`, and static `vercel.json`. Published pre-release `v0.4.0-rc.11` (preserved at `80e7b74`), deployed live at `https://witness-qms.vercel.app/` (console at `/console/index.html`), and recorded owner-confirmed real MetaMask smoke tests passing on the deployed site (Rabby not separately reported).
 
 ## `v0.4.0-rc.10`
 

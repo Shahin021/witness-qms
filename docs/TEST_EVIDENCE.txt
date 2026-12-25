@@ -58,3 +58,20 @@ Baseline SHA-256: 7e93375349402164e6e82110f3efe8f197eca1de046b309a28323784c299f5
 - Strict TypeScript consumers with skipLibCheck: false need @types/node because src/index.d.ts imports node:http.
 
 Verdict: CONDITIONAL GO (all 3 reproduced RC8 SDK defects demonstrably fixed and verified).
+
+=== Final Publication & Live Deployment Update (2026-12-25) ===
+- GitHub Repository: https://github.com/Shahin021/witness-qms (public, Apache-2.0, homepageUrl set to https://witness-qms.vercel.app/)
+- Preserved Pre-Release Tag: v0.4.0-rc.11 at commit 80e7b743aabd9b4682be24a82f8da83d021f3c1c
+  * QMS-Witness-v0.4.0-rc.11.zip SHA-256: 2bc040010b350db20761a8b7784f0b3a95c29d5e98376c66e0e43ab60fc3a391
+  * Witness-Static-Demo-v0.4.0-rc.11.zip SHA-256: 028025b0599eeb21b5b14d15c05426171ba62df0867473538b32ebe0b7d1ae55
+- GitHub Actions CI run 51810710042 (commit 80e7b74): PASS (manifests 173/173 + 7/7, npm ci, strict typecheck, double build:site determinism, 115/115 tests, clean post-build manifests).
+- Live HTTPS Deployment: https://witness-qms.vercel.app/
+  * / -> HTTP 200 (16,615 B, sha256: 5f75d3612e2c34efb10561923f67d727ae22bc805316d5742aae0230d17d77fd)
+  * /console/index.html -> HTTP 200 (20,655 B, sha256: c5f0b6a1983139ebe1fe08906a5ef7bc8def994b512a0f6cef86d17d91571e07)
+  * /seal.js -> HTTP 200 (401,574 B, sha256: 86d1c551aababe3b0d2df66b9ee5b079b9a35163606c4bc44190f3b6f736f0a1)
+  * /console/dist/witness.js -> HTTP 200 (517,216 B, sha256: d692cb27910c8608b5eb3ea8ae86d8e24381a4287a696a177b2b7519468b1fd6)
+  * Security headers verified: CSP, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, Referrer-Policy: no-referrer, Permissions-Policy: camera=(), microphone=(), geolocation=()
+  * Note: Direct /console/ returns 308 -> /console under vercel.json trailingSlash: false, breaking relative asset paths; always link /console/index.html (homepage link already uses console/index.html).
+- Live Demo Video: witness-qms-v0.4.0-rc.11-live-demo.webm (57.76 s, 6,996,447 B, silent WebM, sha256: 14e436404030896f08ab67698f69f55a9d6afd8d4ca943938fa30837bc5a1ced)
+- Real MetaMask Smoke Tests: owner-confirmed PASSED on https://witness-qms.vercel.app/ (2026-12-25). Automated checks remain deterministic mock/CDP tests. Rabby was not separately reported.
+- Builder Program Application: draft prepared in docs/BUILDER_APPLICATION_DRAFT.md (NOT submitted).

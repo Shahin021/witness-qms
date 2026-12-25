@@ -8,9 +8,11 @@
 - **Project Name:** Witness
 - **Category:** Developer Tooling / Security Infrastructure
 - **Founder / Maintainer:** `[OWNER: Name / Handle / Contact Email]`
-- **GitHub Repository:** `[PENDING PUBLISH: https://github.com/Shahin021/witness-qms]`
-- **Live Demo (HTTPS):** `[PENDING VERCEL DEPLOYMENT]`
-- **Demo Video:** `[PENDING FINAL RC11 RECORDING]`
+- **GitHub Repository:** https://github.com/Shahin021/witness-qms
+- **Release (`v0.4.0-rc.11`, preserved):** https://github.com/Shahin021/witness-qms/releases/tag/v0.4.0-rc.11
+- **Live Demo (HTTPS):** https://witness-qms.vercel.app/
+- **Advanced Developer Console (HTTPS):** https://witness-qms.vercel.app/console/index.html
+- **Demo Video:** `witness-qms-v0.4.0-rc.11-live-demo.webm` (`57.8 s`, `6,996,447` B, silent WebM recorded directly on `https://witness-qms.vercel.app/`, `SHA-256: 14e436404030896f08ab67698f69f55a9d6afd8d4ca943938fa30837bc5a1ced`; upload/attach when submitting)
 
 ## Problem & Solution
 
@@ -54,7 +56,8 @@ QMS combines an EVM-compatible execution layer with post-quantum hybrid finality
 - Public RPC `eth_getProof(finalized)` returns error `4444`.
 - EIP-2930 (`0x1`) and EIP-7702 (`0x4`) are specification-tested only (`0x4` reports `execution_verified: false`); blob type `0x3` is unsupported.
 - No external security audit, FIPS certification, verified customer adoption, or QMS partnership is claimed.
-- Real MetaMask/Rabby extension smoke testing status: `[OWNER_REQUIRED]`.
+- Real MetaMask smoke tests on `https://witness-qms.vercel.app/`: **owner-confirmed passed (`2026-12-25`)**. Automated checks remain unit/DOM and headless Edge CDP mock tests; Rabby was not separately reported.
+- Note: Under Vercel's `trailingSlash: false` setting, direct requests to `/console/` redirect to `/console` and miss relative assets; use `/console/index.html` (the homepage button already links to `console/index.html`).
 
 ## Realistic 90-Day Roadmap
 

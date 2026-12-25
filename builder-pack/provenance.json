@@ -1,0 +1,23 @@
+{
+  "note": "Informational RPC/collector metadata; NOT cryptographically authenticated by Witness.",
+  "data": {
+    "collected_at_iso": "2026-12-23T13:11:55.278Z",
+    "execution_rpc": "http://127.0.0.1:18545",
+    "casimir_api": "http://127.0.0.1:15052",
+    "receipt_fetch_method": "eth_getBlockReceipts",
+    "carrier_block_id_requested": "190",
+    "rpc_tx_metadata": {
+      "from": "0xd83a953b8af73e9198e58f23f0ca46c0a8d87dff",
+      "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c",
+      "gas": "0x1a0ae3",
+      "nonce": "0x3",
+      "value": "0x0"
+    },
+    "rpc_receipt_metadata": {
+      "gasUsed": "0x12dab5",
+      "effectiveGasPrice": "0x8",
+      "contractAddress": null
+    },
+    "warning": "RPC metadata above is informational only and NOT authenticated unless independently proven."
+  }
+}

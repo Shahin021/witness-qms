@@ -1,0 +1,42 @@
+# Dependencies & local caches
+node_modules/
+.npm/
+.cache/
+.tmp/
+
+# Environment & secrets (never commit)
+.env
+.env.*
+!.env.example
+jwt.hex
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*secret*
+*credential*
+
+# Local release archives, logs, and scratch output
+dist-release/
+*.zip
+*.tgz
+*.log
+*.tmp
+*.lock
+!package-lock.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Vercel local state
+.vercel/
+
+# Docker / local node data
+data/
+volumes/

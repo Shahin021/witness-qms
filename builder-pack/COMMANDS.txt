@@ -1,0 +1,8 @@
+# Reproducible Witness v0.3.0-rc.2 Offline Verification Commands
+# Working directory: Witness project root (e.g. QMS-Witness-v0.3.0-rc.2/)
+node src/cli.js verify-tx builder-pack/evidence-bundle.json --expected-tx-hash 0x7e3b3c4761162f08cf1c45ccf428219f045b049442680693c2f0e05a126964c5 --expected-block-number 186
+node src/cli.js verify-header builder-pack/evm-header.json
+node src/cli.js verify-checkpoint builder-pack/checkpoint.json
+
+# Working directory: builder-pack/
+sha256sum -c SHA256SUMS.txt

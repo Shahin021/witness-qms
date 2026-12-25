@@ -1,0 +1,2 @@
+# Preserve exact byte sequences across platforms so SHA256SUMS.txt always verifies cleanly
+* -text

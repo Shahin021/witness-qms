@@ -1,0 +1,105 @@
+{
+  "name": "qms-witness",
+  "version": "0.4.0-rc.11",
+  "license": "Apache-2.0",
+  "description": "Witness \u2014 Independent Verification Infrastructure for QMS Testnet 2: hybrid ML-DSA-44 + Ed25519 finality, SSZ binding, EVM header, transaction, receipt, and EIP-1186 state proof verification",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./ssz": {
+      "types": "./src/subpaths/ssz.d.ts",
+      "default": "./src/ssz.js"
+    },
+    "./trust-anchor": {
+      "types": "./src/subpaths/trust-anchor.d.ts",
+      "default": "./src/trust-anchor.js"
+    },
+    "./gateway": {
+      "types": "./src/subpaths/gateway.d.ts",
+      "default": "./src/gateway.js"
+    },
+    "./client": {
+      "types": "./src/subpaths/client.d.ts",
+      "default": "./src/client.js"
+    },
+    "./state-proof": {
+      "types": "./src/subpaths/state-proof.d.ts",
+      "default": "./src/state-proof.js"
+    },
+    "./state-evidence-pack": {
+      "types": "./src/subpaths/state-evidence-pack.d.ts",
+      "default": "./src/state-evidence-pack.js"
+    },
+    "./batch": {
+      "types": "./src/subpaths/batch.d.ts",
+      "default": "./src/batch.js"
+    },
+    "./cache": {
+      "types": "./src/subpaths/cache.d.ts",
+      "default": "./src/cache.js"
+    },
+    "./indexer": {
+      "types": "./src/subpaths/indexer.d.ts",
+      "default": "./src/indexer.js"
+    },
+    "./discovery": {
+      "types": "./src/subpaths/discovery.d.ts",
+      "default": "./src/discovery.js"
+    },
+    "./equivocation": {
+      "types": "./src/subpaths/equivocation.d.ts",
+      "default": "./src/equivocation.js"
+    },
+    "./payment": {
+      "types": "./src/subpaths/payment.d.ts",
+      "default": "./src/payment.js"
+    }
+  },
+  "files": [
+    "src",
+    "openapi",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "bin": {
+    "qms-witness": "./src/cli.js"
+  },
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "typecheck": "tsc -p tsconfig.typecheck.json --noEmit",
+    "test": "node --test test/acceptance.test.mjs test/v030.test.mjs test/rc2-hardening.test.mjs test/v040.test.mjs test/v040-rc2-hardening.test.mjs test/v040-rc3-regression.test.mjs test/v040-rc4-coverage.test.mjs test/v040-rc5-security.test.mjs test/v040-rc6-hardening.test.mjs test/v040-rc7-hardening.test.mjs test/v040-rc8-export-security.test.mjs test/v040-rc9-sdk-patch.test.mjs test/v040-rc10-wallet-lifecycle.test.mjs test/v040-rc11-wallet-patch.test.mjs home/wallet.test.mjs",
+    "serve": "node src/cli.js serve",
+    "bench": "node benchmarks/run-benchmarks.mjs",
+    "verify": "node src/cli.js verify",
+    "verify-tx": "node src/cli.js verify-tx",
+    "collect-tx": "node src/cli.js collect-tx",
+    "extract": "node src/cli.js extract",
+    "validate-genesis": "node src/cli.js validate-genesis",
+    "build:site": "npm run build:web && node scripts/build-site.mjs",
+    "verify:manifests": "node scripts/verify-manifests.mjs",
+    "package:release": "node scripts/package-release.mjs",
+    "preview:site": "node scripts/preview-site.mjs"
+  },
+  "dependencies": {
+    "@ethereumjs/common": "10.2.0",
+    "@ethereumjs/mpt": "10.2.0",
+    "@ethereumjs/rlp": "10.2.0",
+    "@ethereumjs/tx": "10.2.0",
+    "@ethereumjs/util": "10.2.0",
+    "@noble/curves": "2.5.2",
+    "@noble/hashes": "2.5.1",
+    "@noble/post-quantum": "0.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.3",
+    "esbuild": "0.25.0",
+    "typescript": "5.8.3"
+  },
+  "private": true
+}

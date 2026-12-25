@@ -1,0 +1,36 @@
+name: Witness CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+      - name: Verify input SHA-256 manifests
+        run: npm run verify:manifests
+      - name: Clean offline-preferred install
+        run: npm ci --prefer-offline --no-audit --no-fund
+      - name: Strict TypeScript check
+        run: npm run typecheck
+      - name: Build console and static site (twice for determinism)
+        run: |
+          npm run build:site
+          SEAL1=$(sha256sum site/seal.js | awk '{print $1}')
+          CONS1=$(sha256sum site/console/dist/witness.js | awk '{print $1}')
+          npm run build:site
+          SEAL2=$(sha256sum site/seal.js | awk '{print $1}')
+          CONS2=$(sha256sum site/console/dist/witness.js | awk '{print $1}')
+          test "$SEAL1" = "$SEAL2"
+          test "$CONS1" = "$CONS2"
+      - name: Run full test suite (core, RC2-RC11, and wallet)
+        run: npm test
+      - name: Verify manifests remain clean
+        run: npm run verify:manifests

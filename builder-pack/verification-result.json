@@ -1,0 +1,133 @@
+{
+  "status": "verified_finalized_transaction",
+  "valid": true,
+  "version": "0.3.0-rc.2",
+  "network": "qms-testnet-2",
+  "chain_id": 19480,
+  "protocol": "qms-cft-hybrid",
+  "trust_model": "cft_single_authorized_finalizer",
+  "trust_anchor_genesis_sha256": "a259d9f51f788811e97a52eec7a5d08c2c7dbb172d9c0bffb2d6109cbfd778b1",
+  "trust_anchor_pk_sha256": "8d9ce71167ab1ab73e271db8e99945923b309e9f13532ff4698054c61a0f1cbc",
+  "finality_mode": "direct",
+  "ancestry_length": 0,
+  "verified_transaction_hash": "0x7e3b3c4761162f08cf1c45ccf428219f045b049442680693c2f0e05a126964c5",
+  "verified_transaction_index": 0,
+  "verified_transaction_type": 2,
+  "verified_block_hash": "0xa0d70fe3bd9c7a82411ec69f3054b72510c609c77c01a99ba9eb7f3ae794a9df",
+  "verified_block_number": "186",
+  "verified_transactions_root": "0xd8f16f618ee67cb1ffb03226eef07b0b7498773224ecc8a4c6797831f8a627a9",
+  "verified_receipts_root": "0xc4941457eb13587c341a71c12f8e671268d543bc276c8a08c15d435e6984a751",
+  "verified_finalized_block_hash": "0xa0d70fe3bd9c7a82411ec69f3054b72510c609c77c01a99ba9eb7f3ae794a9df",
+  "verified_finalized_block_number": "186",
+  "verified_beacon_root": "0xf2478a3034d62674683772ed21d4168985bcc66e30b23f56b195e1a5674b3882",
+  "verified_beacon_height": "186",
+  "verified_receipt": {
+    "type": 2,
+    "status": 1,
+    "execution_succeeded": true,
+    "post_state_root": null,
+    "cumulative_gas_used": "1235637",
+    "logs_bloom": "0x80000400000000000000000000000000000000000000000000800000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000100000000000000020000000000000000000800000000000000000000000000000000400000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002020000000000000000000000000000000000000000000000000000000000000000000",
+    "logs": [
+      {
+        "address": "0xdd4d61df875cc613e1372c78827a5f4c2741bf11",
+        "topics": [
+          "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x000000000000000000000000d83a953b8af73e9198e58f23f0ca46c0a8d87dff"
+        ],
+        "data": "0x"
+      }
+    ]
+  },
+  "execution_succeeded": true,
+  "unverified_provenance": {
+    "note": "Informational RPC/collector metadata; NOT cryptographically authenticated by Witness.",
+    "data": {
+      "collected_at_iso": "2026-12-23T13:11:55.278Z",
+      "execution_rpc": "http://127.0.0.1:18545",
+      "casimir_api": "http://127.0.0.1:15052",
+      "receipt_fetch_method": "eth_getBlockReceipts",
+      "carrier_block_id_requested": "190",
+      "rpc_tx_metadata": {
+        "from": "0xd83a953b8af73e9198e58f23f0ca46c0a8d87dff",
+        "to": "0x4e59b44847b379578588920ca78fbf26c0b4956c",
+        "gas": "0x1a0ae3",
+        "nonce": "0x3",
+        "value": "0x0"
+      },
+      "rpc_receipt_metadata": {
+        "gasUsed": "0x12dab5",
+        "effectiveGasPrice": "0x8",
+        "contractAddress": null
+      },
+      "warning": "RPC metadata above is informational only and NOT authenticated unless independently proven."
+    }
+  },
+  "finality_result": {
+    "status": "execution_bound",
+    "valid": true,
+    "consensus_verified": true,
+    "execution_bound": true,
+    "protocol": "qms-cft-hybrid",
+    "network": "qms-testnet-2",
+    "chain_id": 19480,
+    "trust_model": "cft_single_authorized_finalizer",
+    "trust_anchor_genesis_sha256": "a259d9f51f788811e97a52eec7a5d08c2c7dbb172d9c0bffb2d6109cbfd778b1",
+    "trust_anchor_pk_sha256": "8d9ce71167ab1ab73e271db8e99945923b309e9f13532ff4698054c61a0f1cbc",
+    "finalized_height": "186",
+    "finalized_root": "0xf2478a3034d62674683772ed21d4168985bcc66e30b23f56b195e1a5674b3882",
+    "verified_execution_block_hash": "0xa0d70fe3bd9c7a82411ec69f3054b72510c609c77c01a99ba9eb7f3ae794a9df",
+    "verified_execution_block_number": "186",
+    "carrier_slot": "190",
+    "carrier_slot_verified": false,
+    "provenance": {
+      "carrier_slot": "190",
+      "source": "http://127.0.0.1:15052",
+      "verified": false
+    },
+    "diagnostics": {
+      "inclusion_block_hash": "0xa0d70fe3bd9c7a82411ec69f3054b72510c609c77c01a99ba9eb7f3ae794a9df",
+      "inclusion_block_number": "186"
+    },
+    "context_hex": "0x000000000001948041916cc15361969ff60b5173c294e332cd5269a7523f946222f2e2e28b818a22",
+    "message_tree_hash": "0xdbaecb3b53a02c2f3e4e083b08f4c13867f6f74d458018d350aa71e51c67a168",
+    "message_representative_len": 167,
+    "checks": {
+      "input_limits": true,
+      "schema": true,
+      "encoding": true,
+      "network_domain": true,
+      "key_authorized": true,
+      "mldsa44_signature": true,
+      "ed25519_signature": true,
+      "hybrid_signature": true,
+      "header_binding": true,
+      "execution_block_hash_inclusion": true,
+      "execution_block_number_inclusion": true,
+      "expected_execution_block_hash": null,
+      "expected_execution_block_number": null
+    },
+    "errors": [],
+    "warnings": []
+  },
+  "checks": {
+    "input_limits": true,
+    "schema": true,
+    "expected_tx_hash": true,
+    "expected_block_number": null,
+    "finality_proof": true,
+    "checkpoint": true,
+    "finality_consistency": true,
+    "ancestry": true,
+    "evm_header": true,
+    "transaction_encoding": true,
+    "transaction_hash_match": true,
+    "transaction_inclusion": true,
+    "receipt_encoding": true,
+    "receipt_inclusion": true,
+    "envelope_type_match": true
+  },
+  "errors": [],
+  "warnings": []
+}

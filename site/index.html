@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Witness — Proof Seal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ffffff;color:#1c211f;font:16px Arial,sans-serif;--accent:#fa5528}main,header,footer{width:min(90%,1300px);margin:auto}header,nav,.line,footer,.actions,.summary{display:flex;align-items:center;justify-content:space-between;gap:18px}header{height:88px;border-bottom:1px solid #bbbcb3}.brand{font-size:29px;font-weight:700;letter-spacing:-1.6px;display:flex;align-items:center;gap:10px}.mark{display:flex;transform:skew(-22deg);gap:3px;margin:0 6px}.mark i{width:7px;height:26px;background:var(--accent)}.mark i:nth-child(2){height:18px;align-self:end}a,button{color:inherit;text-decoration:none;cursor:pointer;font:inherit}button{background:none;border:0;padding:0}nav{gap:32px;font-size:14px}nav a:hover,nav button:hover,footer button:hover{text-decoration:underline}small,.mono,footer,.kicker,select{font:12px 'Courier New',monospace;letter-spacing:.055em}small,.kicker{text-transform:uppercase}.network{border:1px solid #c8c9bf;border-radius:30px;padding:10px 15px}.network:before,.kicker:before{content:'';display:inline-block;width:8px;height:8px;background:var(--accent);border-radius:50%;margin-right:9px}.hero{display:grid;grid-template-columns:48% 52%;align-items:center;padding:32px 0 36px}.intro{position:relative;z-index:1}.kicker{font-weight:bold;letter-spacing:.12em}h1{font-size:clamp(72px,7.8vw,119px);letter-spacing:-.08em;line-height:.96;font-weight:500;margin:28px 0 22px}em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.065em}h1 span{color:var(--accent)}p{max-width:435px;color:#565c57;line-height:1.55;font-size:17px;margin:0 0 28px}.actions{justify-content:start;flex-wrap:wrap;gap:12px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:23px;border:1px solid #b9bcb4;padding:16px 21px;border-radius:6px;font-size:15px;font-weight:500}.primary{background:#1c211f;border-color:#1c211f;color:white}.btn:hover{background:#f95828;color:#151713;border-color:#f95828}.btn b{font-size:19px;line-height:16px}.art{position:relative;aspect-ratio:1.19;display:grid;place-items:center;background:radial-gradient(#a0a29766 .65px,transparent .8px) 50% 50%/15px 15px;mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 97%,transparent)}canvas{width:100%;height:100%;position:absolute}.seal{display:grid;place-items:center;position:absolute;text-align:center}.seal strong{font:italic clamp(25px,3vw,49px) Georgia;letter-spacing:-.06em}.seal small{font-size:10px}.cap{position:absolute;bottom:2%;right:7%;font-size:10px}.panel{border-top:2px solid #202421;padding:24px 0 12px}.summary{flex-wrap:wrap}.verdict{display:flex;align-items:center;gap:14px}.tick{display:grid;place-items:center;background:#dbeddf;color:#146847;border-radius:50%;width:46px;height:46px;font-size:26px}.failed .tick{background:#f9d6cb;color:#c73414}h2{font-size:25px;letter-spacing:-.04em;margin:0 0 5px;font-weight:500}.muted{color:#626860}.tools{display:flex;gap:12px;flex-wrap:wrap}select,.tools button{background:transparent;color:inherit;padding:11px 14px;border:1px solid #bfc1b6;border-radius:5px;font-size:13px;letter-spacing:0}.tools button:hover{border-color:var(--accent)}.hash{overflow-wrap:anywhere;line-height:1.5;margin:20px 0;color:#565a54}.steps{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid #cccfc5;border-radius:8px;overflow:hidden}.step{padding:19px;text-align:left;border-right:1px solid #cccfc5}.step:last-child{border:0}.step:hover,.step.active{background:#eaeae1}.step small{display:block;color:#1e7150;margin-bottom:12px}.step small.bad{color:#ae3819}.step span{font-size:15px;font-weight:500}#detail{padding:16px 0;line-height:1.55;color:#565c57;font-size:14px}footer{border-top:1px solid #c6c7bf;padding:22px 0 34px;color:#545a55;flex-wrap:wrap}dialog{border:1px solid #aaa;background:#ffffff;width:min(92%,540px);padding:30px;border-radius:10px;color:inherit}dialog::backdrop{background:#10171588}dialog p{margin:20px 0}#err{color:#b83010;overflow-wrap:anywhere}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #f95828;outline-offset:3px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding:40px 0 20px}.art{max-width:550px;width:100%;margin:auto}.steps{grid-template-columns:1fr}.step{display:flex;flex-direction:row-reverse;justify-content:space-between;border-right:0;border-bottom:1px solid #cccfc5;padding:15px}.step small{margin:0}nav{gap:12px}.network{display:none}header{height:70px}.brand{font-size:24px}h1{font-size:clamp(58px,13vw,90px);margin:18px 0}.btn{font-size:14px;padding:14px;gap:12px}.seal strong{font-size:7vw}.seal small{font-size:8px}.cap{font-size:8px}.intro p{font-size:16px;margin-bottom:20px}.actions{gap:8px}.tools{gap:6px}h2{font-size:22px}nav button{display:none}.summary{gap:16px}.tools button,select{padding:10px;font-size:12px}}
+
+.rotor{position:absolute;height:100%;aspect-ratio:1;animation:turn 110s linear infinite}.rotor canvas{inset:0}.art{container-type:inline-size}.seal{line-height:1}.seal strong{font-size:clamp(17px,6cqw,42px);line-height:1.04}.seal small{font-size:clamp(7px,1.52cqw,11px)}#state{margin-top:3px;color:var(--tone);font-weight:bold;font-size:clamp(7px,1.55cqw,11px);letter-spacing:.03em}.panel .tick{color:var(--tone);background:color-mix(in srgb,var(--tone) 11%,white)}.steps:empty,.hash:empty,#detail:empty{display:none}.tools button:disabled{opacity:.42;cursor:default}.panel{--tone:#b34316}.art{--tone:#b34316}
+.art{overflow:hidden}
+.expectRow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 6px;font-size:13px;color:#505652}
+.expectRow label{font:11px 'Courier New',monospace;letter-spacing:.04em;text-transform:uppercase;color:#505652}
+.expectRow input{flex:1 1 300px;min-width:0;border:1px solid #bfc1b6;border-radius:5px;padding:9px 11px;font:12px 'Courier New',monospace;color:#1c211f;background:#fff}
+.expectRow input:focus-visible{outline:3px solid #f95828;outline-offset:2px}
+.expectRow small{width:100%;font:11px 'Courier New',monospace;letter-spacing:.02em;text-transform:none;color:#626860}
+.expectRow small.bad{color:#b52130;font-weight:bold}
+.hint{max-width:none;margin:8px 0 0;font-size:12px;color:#626860;line-height:1.45}
+.reverted{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#fff3e0;border:1px solid #d97706;color:#92400e;font:700 11px 'Courier New',monospace;text-transform:uppercase;letter-spacing:.04em}
+.hashBadge{display:inline-block;margin-right:8px;padding:2px 7px;border-radius:4px;font:700 10px 'Courier New',monospace;letter-spacing:.05em;text-transform:uppercase;background:#f0f1ec;border:1px solid #c8c9bf;color:#3c423d}
+.hashBadge.matched{background:#dbeddf;border-color:#1e7150;color:#096844}
+.hashBadge.warn{background:#f9d6cb;border-color:#c73414;color:#a51c19}
+#reset{border-color:#c8c9bf}
+#walletNote{font-size:12px;color:#626860;margin:10px 0 0;line-height:1.45}
+
+
+.paused .rotor,.paused .track,.rail:hover .track,.rail:focus-within .track{animation-play-state:paused}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes settle{from{scale:.86;opacity:.25}to{scale:1;opacity:1}}
+
+.stack{border-top:1px solid #c6c7bf;padding:20px 0 6px}
+.stack h3{margin:0;font:600 12px monospace;letter-spacing:.13em;text-transform:uppercase}
+#motion{font:12px monospace;display:flex;align-items:center;gap:7px;padding:7px 0 7px 10px}
+#motion:hover{color:#b7360d}
+.rail{overflow:hidden;margin-top:17px}
+.track,.logos,.tech{display:flex;align-items:center;width:max-content}
+.track{animation:slide 47s linear infinite}
+.logos{gap:0;padding:0}.track{position:relative;left:-17px}
+.tech{gap:10px;font-weight:600;letter-spacing:-.8px;font-size:23px;height:44px;white-space:nowrap;transition:transform .2s}
+.tech{position:relative;isolation:isolate;justify-content:center;min-width:166px;height:98px;padding:0 36px}
+.tech::before{content:"";position:absolute;inset:0 -17px;z-index:-1;clip-path:polygon(32px 0,100% 0,calc(100% - 32px) 100%,0 100%);background:linear-gradient(112deg,color-mix(in srgb,var(--ink) 18%,#faf9f4),color-mix(in srgb,var(--ink) 9%,#faf9f4));transition:filter .25s}
+.tech.qms{--ink:#744bff}.tech.ethereum{--ink:#6177e9}.tech.ethjs{--ink:#e7a02b}.tech.noble{--ink:#9051c7}.tech.nodedotjs{--ink:#4ba53b}.tech.typescript{--ink:#347ece}.tech.reth{--ink:#ff6218}.tech.docker{--ink:#1688ff}
+.tech:focus-visible{outline-offset:-10px}
+.tech:hover::before,.tech:focus-visible::before{filter:saturate(1.6) brightness(.98)}
+@media(max-width:600px){.tech{height:78px;min-width:148px;padding:0 30px}}
+.tech img{width:35px;height:35px;object-fit:contain}
+.tech.noble{font:italic bold 30px Georgia;color:#6243ab;letter-spacing:-1.6px}
+.tech.ethereum{font-weight:400;letter-spacing:.03em}
+.tech.docker{font-weight:bold;letter-spacing:-1.2px}
+.tech.docker img,.tech.reth img{width:43px;height:43px}
+#role{min-height:20px;margin-top:9px;font-size:13px;color:#545a55;text-align:center}
+@media(max-width:600px){.tech{font-size:20px}.rail{margin-top:14px}.track{animation-duration:39s}}
+@media(prefers-reduced-motion:reduce){.rotor,.track{animation:none}.rail{overflow-x:auto;mask-image:none}.logos[aria-hidden],#motion{display:none}.track{left:0}.tech:first-child::before{clip-path:polygon(0 0,100% 0,calc(100% - 32px) 100%,0 100%)}.tech:last-child::before{clip-path:polygon(32px 0,100% 0,100% 100%,0 100%)}.tech{transition:none}}
+
+.walletActions,#walletButton,#watchForm div{display:flex;align-items:center;gap:12px}
+#walletButton,#wallet button:not(#walletClose){border-radius:6px;padding:12px 16px;font-size:14px;background:#1c211f;color:white}
+#walletButton:hover,#wallet button:not(#walletClose):hover{background:#ce390c}
+#walletButton[data-status=ok] svg{color:#74dfac}#walletButton[data-status=wrong]{box-shadow:inset 0 0 0 2px #ff9157}#walletButton[data-status=wrong] svg{color:#ff9157}#walletButton[data-status=pending] svg{color:#d8dce0}
+#walletClose{font-size:27px}#wallet h2{font-size:34px;margin:18px 0 0;letter-spacing:-1.3px}#wallet em{font-family:Georgia}
+#wallet p,#empty,#match,#walletStatus{font-size:14px;line-height:1.55;color:#505652;overflow-wrap:anywhere}
+#empty,#accountView,#match{background:#f6f7f5;padding:14px;border-radius:6px;margin-top:16px}
+#providers{display:grid;gap:8px}#providers button{text-align:left;overflow-wrap:anywhere}
+#watchForm{border-top:1px solid #ddd;margin-top:24px;padding-top:20px;font-size:14px}#watchForm div{margin-top:10px}
+#publicAddress{min-width:0;flex:1;border:1px solid #bfc1b6;border-radius:6px;padding:12px;font:14px monospace}
+#account{display:block;overflow-wrap:anywhere;margin-top:12px}#walletStatus:not(:empty),#detach{margin-top:16px}#walletStatus{color:#923213}
+#accountView p{margin:10px 0 0}#walletNetwork{overflow-wrap:anywhere}
+@media(max-width:950px){.network{display:none}}
+@media(max-width:730px){header{height:auto;flex-wrap:wrap;gap:14px;padding:16px 0}nav{order:3;flex-basis:100%}nav #info{display:block}#walletButton{padding:10px;font-size:13px;gap:6px}#wallet{padding:18px}.tools{flex-wrap:wrap}.hero{padding-top:26px}}
+</style>
+<header><div class="brand"><div class="mark"><i></i><i></i><i></i></div>Witness</div><nav><button id="info">Trust model</button><a href="console/index.html">Advanced console ↗</a></nav><div class="walletActions"><small class="network">QMS Testnet 2</small><button id="walletButton" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 8V5a1 1 0 0 0-1-1L5 6q-2 .4-2 2v10a2 2 0 0 0 2 2h16V8H3"/><path d="M21 12h-5a2 2 0 0 0 0 4h5"/></svg><span id="walletLabel">Connect wallet</span></button></div></header>
+<main><section class="hero"><div class="intro"><div class="kicker">QMS · Transaction verifier</div><h1>Proof of<br><em>finality</em><span>.</span></h1><p>Verify a transaction and its receipt against QMS hybrid signatures, locally in your browser.</p><div class="actions"><button class="btn primary" id="open">Import proof <b>↑</b></button><button class="btn" id="sample">Try block 186 <b>↗</b></button></div><input hidden type="file" id="file" accept=".json"><div id="err" role="alert"></div></div>
+<div class="art"><div class="rotor"><canvas width="1260" height="1260" aria-hidden="true"></canvas></div><div class="seal"><small>Block</small><strong id="height">186</strong><small id="state">READY</small></div><small class="cap" id="finger"></small></div></section>
+<section class="panel" id="panel"><div class="summary"><div class="verdict" aria-live="polite"><div class="tick" id="tick">·</div><div><h2 id="title">Ready to verify</h2><div class="mono muted" id="meta"></div></div></div><div class="tools"><select id="mode" aria-label="Proof source"><option value="">Select proof</option><option value="direct">Direct · 186</option><option value="ancestry">Via block 187</option></select><button disabled id="tamper">Alter one byte</button><button disabled id="save">Export ↓</button><button id="reset" type="button">Reset</button></div></div>
+<div class="expectRow"><label for="expectedHash">Expected tx hash (optional)</label><input id="expectedHash" type="text" placeholder="0x… from your own record (64 hex chars)" autocomplete="off" spellcheck="false" aria-describedby="expectedHashNote"><small id="expectedHashNote">Optional: paste the full transaction hash from your own record. Without it, Witness checks the hash supplied inside the proof file.</small></div>
+<p class="hint">First use: click <strong>Try block 186</strong> to inspect a genuine historical sample, or import a Witness JSON proof (up to 10 MiB). Portable proofs can be relayed by anyone with a node, verified offline here, and may be stale. Public execution RPC alone does not supply hybrid finality proofs.</p>
+<div id="match" role="status" hidden></div><div class="mono hash" id="hash"></div><div class="steps" id="steps"></div><div id="detail"></div></section><section class="stack"><div class="line"><h3>Technology stack</h3><button id="motion" aria-pressed="false">Ⅱ Pause motion</button></div><div class="rail"><div class="track"></div></div><div id="role" aria-live="polite"></div></section></main>
+<footer><button id="trust">Single-finalizer trust model ↗</button><span>QMS TESTNET 2 · 19480 · RC11</span></footer>
+<dialog id="wallet" aria-labelledby="walletTitle">
+<div class="line"><small class="kicker">Read only · QMS Testnet 2</small><button id="walletClose" aria-label="Close wallet">×</button></div>
+<h2 id="walletTitle">Wallet <em>comparison</em></h2>
+<p>Compare a public address with the sender and destination of a verified transaction. No signatures, transfers or network changes.</p>
+<div id="choose"><div id="providers"></div><div id="empty">No browser wallet detected. Use a public address below or open Witness in your wallet’s browser.</div>
+<form id="watchForm"><label for="publicAddress">Watch a public address offline</label>
+<div><input id="publicAddress" autocomplete="off" spellcheck="false" placeholder="0x…" required pattern="0[xX][a-fA-F0-9]{40}"><button>Watch</button></div></form></div>
+<div id="accountView" hidden><small id="walletNetwork"></small><code id="account"></code><p id="comparison"></p><p>Outer transaction destination differs from contract creation or token/ERC-20 recipients. Address matches do not establish payment or token receipt.</p><p id="walletNote">Disconnecting locally only clears the address in Witness. To revoke site access completely, disconnect inside your wallet extension.</p></div>
+<div role="status" id="walletStatus"></div><button id="detach" hidden>Disconnect locally</button>
+</dialog><dialog id="modal"><h2>What this proof establishes</h2><p>Witness checks the ML-DSA-44 and Ed25519 signatures of one authorized finalizer against the pinned QMS Testnet 2 genesis key. It then verifies block, transaction and receipt inclusion.</p><p>The seal is artwork derived from the transaction hash. The checks below it establish validity. A historical proof cannot establish the latest network head, an account balance change or payment authorization. Imported hashes come from the file unless you enter an expected hash from your own record.</p><p>Reverted executions (status 0) can still be cryptographically finalized. Afgjort BFT, validator key rotation, and blob type 0x3 remain unsupported.</p><button class="btn primary" id="close">Close</button></dialog>
+<script type="module" src="seal.js"></script></html>

@@ -1,0 +1,79 @@
+﻿{
+  "benchmark_note": "Repeated fixtures used for verifier micro-benchmarking. Verifier throughput is NOT blockchain TPS.",
+  "measured_at_iso": "2026-12-23T15:42:08.487Z",
+  "environment": {
+    "node": "v24.18.0",
+    "platform": "win32/x64",
+    "cpu_model": "13th Gen Intel(R) Core(TM) i9-13900K",
+    "cpu_cores": 32,
+    "total_mem_gib": 31.81
+  },
+  "package_sizes_bytes": {
+    "finality_bundle_1721": 10071,
+    "tx_evidence_186_direct": 52534,
+    "tx_evidence_186_ancestry": 54122,
+    "synthetic_state_proof": 13019,
+    "index_2_blocks_1_tx": 75533
+  },
+  "single_verification_latency": {
+    "finality_repeated_genuine_1721": {
+      "runs": 50,
+      "avg_ms": 1.78,
+      "p50_ms": 1.36,
+      "p95_ms": 2.78,
+      "min_ms": 1.14,
+      "max_ms": 17.07
+    },
+    "tx_and_receipt_repeated_genuine_186": {
+      "runs": 20,
+      "avg_ms": 3.85,
+      "p50_ms": 3.67,
+      "p95_ms": 6.72,
+      "min_ms": 3.31,
+      "max_ms": 6.72
+    },
+    "state_proof_synthetic_fixture": {
+      "runs": 20,
+      "avg_ms": 1.49,
+      "p50_ms": 1.46,
+      "p95_ms": 2.25,
+      "min_ms": 1.35,
+      "max_ms": 2.25
+    }
+  },
+  "batch_finality_repeated_genuine_1721": {
+    "coop_1": {
+      "execution_mode": "cooperative_async",
+      "elapsed_ms": 1.55,
+      "passed": 1
+    },
+    "coop_10": {
+      "execution_mode": "cooperative_async",
+      "elapsed_ms": 12.1,
+      "passed": 10
+    },
+    "coop_100": {
+      "execution_mode": "cooperative_async",
+      "elapsed_ms": 115.13,
+      "passed": 100
+    },
+    "worker_threads_100": {
+      "execution_mode": "worker_threads",
+      "elapsed_ms": 199.16,
+      "passed": 100
+    }
+  },
+  "cache_cold_vs_warm": {
+    "cold_verify_plus_store_ms": 5.57,
+    "cold_was_miss": true,
+    "warm_cache_hit_with_sha256_check": {
+      "runs": 50,
+      "avg_ms": 0.05,
+      "p50_ms": 0.05,
+      "p95_ms": 0.06,
+      "min_ms": 0.05,
+      "max_ms": 0.13
+    }
+  },
+  "peak_memory_mib": 193.62
+}

@@ -1,0 +1,60 @@
+Witness v0.4.0-rc.9 — Final SDK Release Patch & Acceptance Evidence
+===================================================================
+Date: 2026-12-25
+Node: v24.18.0 | npm: 11.16.0
+Baseline Archive: QMS-Witness-v0.4.0-rc.8.zip
+Baseline SHA-256: 7e93375349402164e6e82110f3efe8f197eca1de046b309a28323784c299f5b4
+
+1. Unit, Integration, Crypto, SDK Patch & TypeScript
+----------------------------------------------------
+- Command: npm ci --prefer-offline --no-audit --no-fund
+  Result: EXIT 0 (17 packages in 1s; npm warn allow-scripts noted for esbuild@0.25.0 postinstall)
+- Command: npm run typecheck (tsc -p tsconfig.typecheck.json --noEmit, strict: true)
+  Result: EXIT 0 (0 errors)
+- Command: npm test (12 test files + home/wallet.test.mjs)
+  Result: 104/104 PASS, 0 FAIL, 0 SKIP (2,280.88 ms)
+  Includes:
+  - 99 preserved baseline tests (80 core + 6 RC6 + 6 wallet + 4 RC7 + 3 RC8; version assertions updated to 0.4.0-rc.9)
+  - 5 new RC9 regression tests (test/v040-rc9-sdk-patch.test.mjs):
+    * RC9-01: ProofCache.put() verifies frozen original input BEFORE sanitization, rejects bad chain_id/network/protocol across tx/state/finality/checkpoint, rejects malformed proof array, preserves TOCTOU protection & atomic persistence
+    * RC9-02: ProofIndexer.indexTransactionEvidence() verifies frozen original BEFORE sanitization, rejects bad chain_id/network/protocol without mutating index or disk, preserves TOCTOU protection & atomic reload/revalidation
+    * RC9-03: generateStateEvidencePack() forwards all VerifyStateProofOptions including strictStorageMatch (rejects genuine #5468 2-slot proof when 1 slot requested strictly) and maxAncestryLength (0 -> ancestry_chain_exceeds_limit:1>0; 1 -> bypasses depth limit)
+    * RC9-04: ProofCache state_proof snapshots use sanitizeStateProofPackage() and strip fake secret sentinels in exportSnapshot() and persisted files; unknown evm_header fields rejected BEFORE sanitization
+    * RC9-05: release metadata bumped to v0.4.0-rc.9, private: true, license: UNLICENSED, package-lock.json match
+
+2. Double-Build Determinism
+---------------------------
+- site/seal.js SHA-256 (x2 identical): 4d6d407dcbac2eeefd8b978f231462b545d4850f5ccd0b33902967c8b1409af5
+- web/dist/witness.js == site/console/dist/witness.js SHA-256 (x2 identical): d692cb27910c8608b5eb3ea8ae86d8e24381a4287a696a177b2b7519468b1fd6
+
+3. Prior Verified Browser QA & Recorded Demo Note
+-------------------------------------------------
+- Real Microsoft Edge 159 QA (22 frontend scenarios, offline, 0 external requests, 12/12 responsive viewports) passed on v0.4.0-rc.8 (baseline). Not re-run on v0.4.0-rc.9 because no frontend logic or layout changed (only RC9/v0.4.0-rc.9 labels and SDK backend modules).
+- Bundled demo video witness-rc7-demo.webm (105.0 s, SHA-256: bfaeb99be14ff2a1d7106f3021bf3a1d6636dfec3dd5a7e9026a66099bcbf80e) was recorded on v0.4.0-rc.7, NOT v0.4.0-rc.9.
+
+4. Unchanged Limitations
+------------------------
+- Real MetaMask/Rabby browser extension smoke tests: OWNER_REQUIRED.
+
+=== RC10 Wallet Lifecycle Audit & Remediation (v0.4.0-rc.10) ===
+- Reproduced 6 defects on unmodified RC9 home/wallet.mjs (repro-rc9-wallet.json).
+- Patched home/wallet.mjs, home/index.html, web/index.html, package.json, package-lock.json.
+- Cryptographic core (src/) untouched; witness.js matches RC9 byte-for-byte.
+- typecheck: EXIT 0 (0 errors).
+- npm test: 112/112 PASS (104 baseline + 8 new RC10 wallet lifecycle regression tests, 2,302.75 ms).
+- Double build:site: deterministic match (seal.js 7a355ed0745cc54d86d934c056720e809d5c4dffe702b628caf84344a4ec7b8c, witness.js d692cb27910c8608b5eb3ea8ae86d8e24381a4287a696a177b2b7519468b1fd6).
+- Real Edge headless QA (CDP with EIP-6963 mock providers): 11/11 PASS, 0 console errors, 0 external requests.
+- Real MetaMask/Rabby browser extension smoke tests: OWNER_REQUIRED.
+
+=== RC11 Final Wallet Patch (v0.4.0-rc.11) ===
+- Reproduced two defects on unmodified RC10 home/wallet.mjs:
+  1. sync() left previous account & green QMS status visible on 4900, 4901, and inconclusive RPC errors.
+  2. Delayed initial eth_chainId in finishChain() overwrote newer wrong-network result ('0x1') obtained by sync().
+- Minimal fix in home/wallet.mjs only (+ version bumps to 0.4.0-rc.11 / RC11 and RC11 regression tests).
+- Cryptographic core (src/) and console bundle (witness.js) remain byte-for-byte identical to RC9/RC10.
+- Real MetaMask/Rabby browser extension smoke tests: OWNER_REQUIRED.
+- Software license: UNLICENSED (private: true) pending owner choice.
+- Single authorized CFT finalizer; historical proofs only; no genuine type 0x1/0x4 fixtures in archive; type 0x3 unsupported; public RPC eth_getProof(finalized) returns 4444; Afgjort BFT and key rotation await official specs; no external security audit or FIPS certification (prior RC5 NIST ACVP 115/115 is not FIPS certification).
+- Strict TypeScript consumers with skipLibCheck: false need @types/node because src/index.d.ts imports node:http.
+
+Verdict: CONDITIONAL GO (all 3 reproduced RC8 SDK defects demonstrably fixed and verified).

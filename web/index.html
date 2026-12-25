@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Witness — QMS Independent Proof Verifier &amp; Developer Console</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fa5528'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='18' fill='%2305111f'%3EW%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a class="home" href="../index.html" aria-label="Witness home"><i></i><i></i><i></i></a>
+      <div>
+        <h1><a href="../index.html">Witness</a> <em>Console</em></h1>
+        <p class="subtitle">QMS TESTNET 2 &nbsp; / &nbsp; v0.4.0-rc.11</p>
+      </div>
+    </div>
+    <div class="header-pills">
+      <div id="mode-indicator" class="anchor-pill" role="status" aria-label="Operating mode">
+        <span id="mode-dot" class="dot dot-ok" aria-hidden="true"></span>
+        <span id="mode-label">Mode: <strong>Standalone Offline</strong> · Zero external requests</span>
+      </div>
+      <div class="anchor-pill" aria-label="Pinned trust anchor">
+        <span>Chain 19480 · Finalizer key <code>8d9ce711…1cbc</code></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <details class="trust-banner"><summary>Trust model · One authorized finalizer &nbsp; ↗</summary>
+
+      QMS Testnet 2 finality relies on a <em>single authorized key</em> pinned in
+      <code>genesis.ssz</code>. Witness verifies <strong>ML-DSA-44 + Ed25519</strong> → signed beacon root → SSZ execution binding
+      → EVM header (RLP/Keccak-256) → <strong>transaction &amp; receipt MPT proofs</strong>.
+      It is <strong>not</strong> trustless BFT quorum finality (Afgjort BFT and key rotation remain unsupported).
+      RPC metadata (<code>from</code>, <code>gasUsed</code>, <code>effectiveGasPrice</code>) is unverified provenance.
+    </details>
+
+    <section class="kpi-strip" aria-label="Overview verification statistics">
+      <div class="kpi-card"><span class="kpi-k">Local Verifications</span><strong id="kpi-total" class="kpi-v mono">0</strong><small>This browser session</small></div>
+      <div class="kpi-card"><span class="kpi-k">Passed</span><strong id="kpi-passed" class="kpi-v mono kpi-ok">0</strong><small>Cryptographically valid</small></div>
+      <div class="kpi-card"><span class="kpi-k">Rejected / Tampered</span><strong id="kpi-failed" class="kpi-v mono kpi-bad">0</strong><small>Fail-closed rejections</small></div>
+      <div class="kpi-card"><span class="kpi-k">Last Latency</span><strong id="kpi-latency" class="kpi-v mono">—</strong><small>Browser-side compute</small></div>
+    </section>
+
+    <nav class="tab-bar" role="tablist" aria-label="Witness views">
+      <button class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="view-verify" data-tab="verify" id="tab-verify" type="button">Verify &amp; Tamper</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="view-state" data-tab="state" id="tab-state" type="button">State Proofs</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="view-batch" data-tab="batch" id="tab-batch" type="button">Batch Verifier</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="view-gateway" data-tab="gateway" id="tab-gateway" type="button">Gateway &amp; Index</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="view-docs" data-tab="docs" id="tab-docs" type="button">SDK &amp; CLI Docs</button>
+    </nav>
+
+    <!-- VIEW 1: VERIFY & TAMPER LAB -->
+    <div id="view-verify" class="tab-panel" role="tabpanel" aria-labelledby="tab-verify">
+      <section class="panel controls-panel" aria-labelledby="controls-heading">
+        <div class="panel-header">
+          <h2 id="controls-heading">1. Load Genuine Evidence or Import Offline Package</h2>
+          <span id="bundle-label" class="tag tag-neutral" role="status">No bundle loaded</span>
+        </div>
+        <div class="btn-row" role="group" aria-label="Evidence loading actions">
+          <button id="btn-load-tx-direct" class="btn btn-primary" type="button">Tx #186 (Direct Finality)</button>
+          <button id="btn-load-tx-ancestry" class="btn btn-primary" type="button">Tx #186 (Ancestry via #187)</button>
+          <button id="btn-load-1721" class="btn btn-secondary" type="button">Block #1721 (Finality)</button>
+          <button id="btn-load-3979" class="btn btn-secondary" type="button">Block #3979 (Finality)</button>
+          <label class="btn btn-secondary file-btn" for="file-input">
+            Import JSON Package
+            <input id="file-input" type="file" accept="application/json,.json" hidden />
+          </label>
+          <button id="btn-export" class="btn btn-secondary" type="button" disabled>Export Evidence</button>
+          <button id="btn-export-pack" class="btn btn-secondary" type="button" disabled>Export Builder Pack</button>
+          <button id="btn-reset" class="btn btn-ghost" type="button">Reset</button>
+        </div>
+
+        <div class="expectations-grid">
+          <div class="field">
+            <label for="exp-hash">Expected Hash (Tx Hash for tx packages, or EL Block Hash for finality bundles)</label>
+            <input id="exp-hash" type="text" placeholder="0x... (optional strict binding check)" spellcheck="false" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="exp-el-num">Expected Target Block Number</label>
+            <input id="exp-el-num" type="text" placeholder="e.g. 186 or 1721" spellcheck="false" autocomplete="off" />
+          </div>
+          <div class="field-action">
+            <button id="btn-verify" class="btn btn-accent" type="button" disabled>Verify Locally</button>
+          </div>
+        </div>
+
+        <div class="tamper-bar" role="group" aria-label="Tamper Lab controls">
+          <span class="tamper-title">Tamper Lab (each action clones the immutable original evidence):</span>
+          <button class="btn btn-tamper" data-tamper="mldsa" type="button" disabled>Flip ML-DSA-44 Sig</button>
+          <button class="btn btn-tamper" data-tamper="ed25519" type="button" disabled>Flip Ed25519 Sig</button>
+          <button class="btn btn-tamper" data-tamper="tx_bytes" type="button" disabled>Alter Tx Bytes</button>
+          <button class="btn btn-tamper" data-tamper="receipt_bytes" type="button" disabled>Alter Receipt Bytes</button>
+          <button class="btn btn-tamper" data-tamper="header" type="button" disabled>Forge EVM Header</button>
+          <button class="btn btn-tamper" data-tamper="branch" type="button" disabled>Corrupt Proof Branch</button>
+          <button class="btn btn-tamper" data-tamper="domain" type="button" disabled>Wrong Fork Domain</button>
+        </div>
+      </section>
+
+      <section class="panel flow-panel" aria-label="Cryptographic verification pipeline">
+        <div class="flow-strip" id="flow-strip">
+          <div class="flow-step" data-flow="sig">1. Hybrid Sig<small>ML-DSA-44 + Ed25519</small></div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-step" data-flow="ssz">2. SSZ Binding<small>gindex 972 &amp; 966</small></div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-step" data-flow="hdr">3. EVM Header<small>RLP / Keccak-256</small></div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-step" data-flow="anc">4. Ancestry<small>Direct / Descendant</small></div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-step" data-flow="mpt">5. Tx &amp; Receipt<small>MPT Proofs</small></div>
+        </div>
+      </section>
+
+      <section class="panel verdict-panel" id="verdict-panel" aria-live="polite" aria-labelledby="verdict-status">
+        <div class="verdict-header">
+          <div class="verdict-copy">
+            <div class="verdict-eyebrow-row">
+              <span class="verdict-eyebrow">2. Verification Verdict</span>
+              <span id="finality-mode-pill" class="tag tag-neutral" hidden></span>
+            </div>
+            <h2 id="verdict-status">Awaiting Proof Package</h2>
+            <p id="verdict-summary" class="muted">Choose a genuine QMS Testnet 2 example or import a portable JSON evidence file (max 10 MiB).</p>
+          </div>
+          <div id="verdict-badge" class="status-badge badge-neutral" role="status">IDLE</div>
+        </div>
+
+        <div class="checks-grid" id="checks-grid">
+          <div class="check-card" data-check="mldsa44_signature"><h3>ML-DSA-44 (FIPS-204)</h3><p class="state">—</p><small>2420-byte post-quantum signature</small></div>
+          <div class="check-card" data-check="ed25519_signature"><h3>Ed25519</h3><p class="state">—</p><small>64-byte classical signature</small></div>
+          <div class="check-card" data-check="key_authorized"><h3>Authorized Genesis Key</h3><p class="state">—</p><small>Pinned genesis.ssz SHA-256</small></div>
+          <div class="check-card" data-check="ssz_binding"><h3>SSZ Execution Binding</h3><p class="state">—</p><small>gindex 972 &amp; 966 · depth 9</small></div>
+          <div class="check-card" data-check="evm_header"><h3>EVM Header RLP / Keccak</h3><p class="state">—</p><small>Prague 21-field layout</small></div>
+          <div class="check-card" data-check="ancestry"><h3>Finality Mode / Ancestry</h3><p class="state">—</p><small>Direct or bounded descendants</small></div>
+          <div class="check-card" data-check="transaction_inclusion"><h3>Transaction MPT Proof</h3><p class="state">—</p><small>Canonical RLP index key</small></div>
+          <div class="check-card" data-check="receipt_inclusion"><h3>Receipt MPT Proof</h3><p class="state">—</p><small>Authenticated status &amp; logs</small></div>
+        </div>
+
+        <div id="receipt-summary" class="receipt-summary" aria-label="Authenticated receipt summary" hidden></div>
+      </section>
+
+      <section class="panel details-panel" aria-labelledby="details-heading">
+        <div class="panel-header">
+          <h2 id="details-heading">3. Verified Cryptographic Fields</h2>
+          <span id="evidence-meta" class="muted mono"></span>
+        </div>
+        <div id="kv-grid" class="kv-grid"></div>
+        <div id="error-box" class="error-box" role="alert" hidden></div>
+
+        <details class="json-details">
+          <summary>Inspect authenticated receipt logs &amp; unverified provenance</summary>
+          <pre id="provenance-json" class="mono">{}</pre>
+        </details>
+
+        <details class="json-details">
+          <summary>Inspect raw machine-readable verification result</summary>
+          <pre id="result-json" class="mono">{}</pre>
+        </details>
+      </section>
+    </div>
+
+    <!-- VIEW 2: STATE PROOFS (EIP-1186) -->
+    <div id="view-state" class="tab-panel" role="tabpanel" aria-labelledby="tab-state" hidden>
+      <section class="panel">
+        <div class="panel-header">
+          <h2>EIP-1186 Account &amp; Storage State Proofs</h2>
+          <span class="tag tag-ok">Genuine Block #5468 Proofs Included</span>
+        </div>
+        <p class="muted">
+          State proof verification validates <strong>end-of-block execution state</strong> (<code>state_scope: 'end_of_block_state'</code>),
+          not intermediate per-transaction state. Genuine finalized proofs below were captured from local QMS Reth <code>2.11.0</code>
+          configured with <code>--rpc.eth-proof-window=64</code> and bound to Casimir hybrid finality at block <code>#5468</code>.
+          The public dRPC endpoint still returns error <code>4444</code> on <code>finalized</code> (only <code>latest</code> succeeds there).
+        </p>
+        <div class="btn-row" style="margin-top:12px;">
+          <button id="btn-state-genuine-inclusion" class="btn btn-primary" type="button">Genuine #5468 Inclusion (Miner)</button>
+          <button id="btn-state-genuine-exclusion" class="btn btn-primary" type="button">Genuine #5468 Exclusion (Absent)</button>
+          <button id="btn-state-genuine-contract" class="btn btn-primary" type="button">Genuine #5468 Contract + Storage</button>
+          <button id="btn-state-demo-present" class="btn btn-secondary" type="button">Synthetic Inclusion Test</button>
+          <button id="btn-state-demo-absent" class="btn btn-secondary" type="button">Synthetic Exclusion Test</button>
+          <label class="btn btn-secondary file-btn" for="state-file-input">
+            Import State Proof JSON
+            <input id="state-file-input" type="file" accept="application/json,.json" hidden />
+          </label>
+        </div>
+        <div id="state-banner" class="notice-strip" hidden></div>
+        <pre id="state-result-json" class="mono">{ "status": "idle", "note": "Select a genuine #5468 finalized state proof, a clearly labelled synthetic test, or import a state-proof JSON package." }</pre>
+      </section>
+    </div>
+
+    <!-- VIEW 3: BATCH VERIFIER -->
+    <div id="view-batch" class="tab-panel" role="tabpanel" aria-labelledby="tab-batch" hidden>
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Bounded Batch Verification (Browser Local)</h2>
+          <span class="tag tag-neutral">Cooperative Async Pool · Per-Item Isolation</span>
+        </div>
+        <p class="muted">
+          Verify multiple independent proofs locally with strict per-item expectations. Any single failed item marks
+          <code>all_valid: false</code> without hiding valid sibling results. (CPU worker threads run in Node.js via <code>useWorkerThreads: true</code>.)
+        </p>
+        <div class="btn-row" style="margin-top:12px;">
+          <button id="btn-batch-run-genuine" class="btn btn-primary" type="button">Run Genuine Fixture Batch (4 items)</button>
+          <button id="btn-batch-run-mixed" class="btn btn-secondary" type="button">Run Mixed Valid + Tampered Batch (4 items)</button>
+          <label class="btn btn-secondary file-btn" for="batch-file-input">
+            Import Batch JSON
+            <input id="batch-file-input" type="file" accept="application/json,.json" hidden />
+          </label>
+        </div>
+        <div id="batch-summary" class="notice-strip" hidden></div>
+        <div id="batch-table-wrap" class="table-wrap"></div>
+      </section>
+    </div>
+
+    <!-- VIEW 4: GATEWAY & INDEX -->
+    <div id="view-gateway" class="tab-panel" role="tabpanel" aria-labelledby="tab-gateway" hidden>
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Connected Mode — Local Witness Gateway (Optional)</h2>
+          <span id="gw-status-tag" class="tag tag-neutral">Disconnected (Offline Mode)</span>
+        </div>
+        <p class="muted">
+          Zero network calls are made unless you explicitly click a Gateway button below.
+          Remote origins require <code>https://</code>; plain <code>http://</code> is allowed only on loopback (<code>127.0.0.1</code>, <code>localhost</code>, <code>[::1]</code>). Changing the origin clears the API key automatically.
+          Every downloaded proof package is <strong>independently re-verified in your browser</strong> against the pinned QMS Testnet 2 anchor;
+          gateway verdicts are never trusted blindly.
+        </p>
+        <div class="gw-grid">
+          <div class="field">
+            <label for="gw-url">Local Witness Gateway URL</label>
+            <input id="gw-url" type="text" value="http://127.0.0.1:8787" spellcheck="false" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="gw-key">API Key (Optional)</label>
+            <input id="gw-key" type="password" placeholder="Optional X-Witness-API-Key" autocomplete="off" />
+          </div>
+          <div class="field-action">
+            <button id="btn-gw-connect" class="btn btn-primary" type="button">Check Readiness &amp; Metrics</button>
+          </div>
+        </div>
+        <div class="gw-grid" style="margin-top:10px;">
+          <div class="field">
+            <label for="gw-search-q">Historical Index Search (Block #, Hash, or Tx Hash)</label>
+            <input id="gw-search-q" type="text" placeholder="e.g. 1721 or 0x..." spellcheck="false" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="gw-discover-tx">Automatic Tx Discovery (By Hash)</label>
+            <input id="gw-discover-tx" type="text" placeholder="0x... (32-byte tx hash)" spellcheck="false" autocomplete="off" />
+          </div>
+          <div class="field-action btn-row" style="margin:0;">
+            <button id="btn-gw-search" class="btn btn-secondary" type="button">Search Index</button>
+            <button id="btn-gw-coverage" class="btn btn-secondary" type="button">Index Coverage</button>
+            <button id="btn-gw-discover" class="btn btn-accent" type="button">Discover &amp; Re-Verify</button>
+          </div>
+        </div>
+        <div id="gw-error" class="error-box" role="alert" style="margin-top:12px;" hidden></div>
+        <pre id="gw-output-json" class="mono" style="margin-top:12px;">{ "mode": "standalone_offline", "note": "No gateway requests sent yet." }</pre>
+      </section>
+    </div>
+
+    <!-- VIEW 5: SDK & CLI DOCS -->
+    <div id="view-docs" class="tab-panel" role="tabpanel" aria-labelledby="tab-docs" hidden>
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Developer SDK, Gateway API &amp; CLI Reference</h2>
+          <span class="tag tag-neutral">OpenAPI 3.1 · v0.4.0-rc.11</span>
+        </div>
+        <pre class="mono"># Start hardened localhost Proof Gateway (explicit CORS allowlist for browser Connected Mode)
+node src/cli.js serve --host 127.0.0.1 --port 8787 \
+  --rpc-url http://127.0.0.1:18545 --beacon-url http://127.0.0.1:15052 \
+  --index ./witness-index.json \
+  --allowed-origin http://127.0.0.1:4173
+
+# Bounded resumable historical indexing over Casimir carrier slots
+node src/cli.js index-range --beacon-url http://127.0.0.1:15052 \
+  --from-slot 1720 --to-slot 1730 --max-slots 16 --index ./witness-index.json
+
+# Discovery, strict verification, state proof, batch, and Builder Pack
+node src/cli.js discover-tx --tx-hash 0x... --rpc-url http://127.0.0.1:18545 --beacon-url http://127.0.0.1:15052 --out evidence.json
+node src/cli.js verify-tx evidence.json --expected-tx-hash 0x... --expected-block-number 186
+node src/cli.js verify-state state-proof.json --expected-address 0x... --expected-block-hash 0x... --expected-block-number 5468 --require-bytecode --strict
+node src/cli.js export-state-pack state-proof.json --out-dir ./state-pack --require-bytecode
+node src/cli.js collect-state --address 0x... --storage-key 0x22 --rpc-url http://127.0.0.1:18545 --beacon-url http://127.0.0.1:15052 --out state-proof.json
+node src/cli.js index-coverage --index ./witness-index.json
+node src/cli.js verify-batch batch.json --concurrency 4 --workers
+node src/cli.js verify-equivocation evidence.json
+node src/cli.js verify-payment tx-evidence.json --policy policy.json --replay-store replay.json
+node src/cli.js export-pack evidence.json --out-dir ./builder-pack</pre>
+        <p class="muted" style="margin-top:10px;">
+          <strong>Status &amp; Limitations:</strong>
+          Genuine finalized EIP-1186 proofs (inclusion, exclusion, contract bytecode + storage) are verified at block <code>#5468</code>
+          using local Reth <code>--rpc.eth-proof-window=64</code>; the public dRPC endpoint still returns error <code>4444</code> on <code>finalized</code>.
+          EIP-7702 type <code>0x4</code> is specification-tested (no live type-4 transaction found in bounded QMS history scan).
+          Blob type <code>0x3</code> (unsupported by QMS), Afgjort BFT, and key rotation are rejected fail-closed.
+          No license has been applied pending owner decision (MIT / Apache-2.0 / AGPL-3.0).
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Witness verifies 100% locally in your browser using pinned @noble/post-quantum, @noble/curves, @noble/hashes &amp; @ethereumjs libraries.</span>
+    <span><a href="../index.html">← Back to Witness</a> · Console requires no wallet</span>
+  </footer>
+
+  <script type="module" src="./dist/witness.js"></script>
+</body>
+</html>

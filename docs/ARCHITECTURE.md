@@ -1,4 +1,6 @@
-# Witness Architecture (`v0.4.0-rc.5`)
+# Witness Architecture (`v0.4.0-rc.11`)
+
+> Note: Wire/evidence schema version constants remain at `0.4.0-rc.5` independently of the `v0.4.0-rc.11` release label.
 
 ```mermaid
 flowchart LR
@@ -20,13 +22,13 @@ flowchart LR
 
 ## Module Responsibilities
 
-- `src/trust-anchor.js` — Immutable pinned QMS Testnet 2 constants (`genesis.ssz` SHA-256 and finalizer public key SHA-256) and `validateGenesisBytes()`.
+- `src/trust-anchor.js` — Immutable pinned QMS Testnet 2 constants (`genesis.ssz` file SHA-256: `a259d9f51f788811e97a52eec7a5d08c2c7dbb172d9c0bffb2d6109cbfd778b1`; extracted authorized finalizer public key SHA-256: `8d9ce71167ab1ab73e271db8e99945923b309e9f13532ff4698054c61a0f1cbc`) and `validateGenesisBytes()`.
 - `src/validation.js` — Canonical `uint64` / `uint256` parsers, strict hex decoding, constant-time equality, and size bounds (`MAX_BUNDLE_BYTES = 1 MiB`).
 - `src/http-utils.js` — Streaming byte-limited JSON fetcher with `AbortController` timeouts, `redirect: 'error'`, external `AbortSignal` forwarding, origin-only URL sanitization, and nested evidence sanitizers.
 - `src/ssz.js` — QMS `BeaconBlockHeader`, `BeaconBlockBody`, optional `FinalizationMessage`, and `ExecutionPayload` `hash_tree_root`, plus fixed-depth Merkle inclusion proofs (`gindex 972`, `gindex 966`, depth `9`).
-- `src/adapters/qms-cft-hybrid.js` — Hybrid `ML-DSA-44` (pure external, empty context; 115/115 NIST ACVP FIPS 204 vectors passed) + strict `Ed25519` (`zip215: false`) verification over QMS domain context and message representative.
+- `src/adapters/qms-cft-hybrid.js` — Hybrid `ML-DSA-44` (pure external, empty context; prior `v0.4.0-rc.5` run passed `115/115` applicable NIST ACVP FIPS 204 vectors, not FIPS certification) + strict `Ed25519` (`zip215: false`) verification over QMS domain context and message representative.
 - `src/adapters/protocol-adapter.js` — Adapter boundary returning `unsupported_protocol` for Afgjort BFT / unknown protocols.
-- `src/evm/*` — Prague 21-field EVM header RLP/Keccak-256, `0x0`/`0x1`/`0x2` transaction encoding (genuinely verified), EIP-7702 `0x4` encoding/authorization inspection (specification-tested, `execution_verified: false`), blob `0x3` rejected fail-closed per QMS docs, receipt encoding, and indexed MPT proofs.
+- `src/evm/*` — Prague 21-field EVM header RLP/Keccak-256, `0x0`/`0x2` genuine transaction encoding (`#186` full hybrid finality `0x2`; `#155407` trie reconstruction `0x0`/`0x2`), EIP-2930 `0x1` and EIP-7702 `0x4` specification-tested only (`0x4` reports `execution_verified: false`), blob `0x3` rejected fail-closed per QMS docs, receipt encoding, and indexed MPT proofs.
 - `src/checkpoint.js` & `src/ancestry.js` — Anchor-pinned checkpoints and bounded direct/descendant header ancestry.
 - `src/tx-evidence.js` — End-to-end transaction/receipt finality verification with strict `expectedTxHash`, `expectedBlockNumber`, and duplicate finality consistency checks.
 - `src/state-proof.js` & `src/state-evidence-pack.js` — Browser-safe EIP-1186 end-of-block account/storage/bytecode verifier enforcing exact requested slot return, non-duplication, plain-object `expectedStorageSlots`, required bytecode, `minFinalizedHeight`, `verification_scope`, and error redaction. Includes `generateStateEvidencePack()` for portable verified bundles. Genuinely verified at finalized block `#5468` (inclusion, exclusion, deposit contract bytecode + storage).

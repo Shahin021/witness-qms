@@ -19,6 +19,15 @@ Witness closes that gap by providing portable, self-verifying evidence packages 
 - **For bridges, relayers & auditors:** Portable finality bundles, Merkle-Patricia proofs, and finalized EIP-1186 state/bytecode/storage verification.
 - **For QMS Testnet 2:** Demonstrates independent verification of QMS's hybrid **ML-DSA-44 + Ed25519** finality without requiring RPC trust.
 
+## Proof Generation vs. Verification
+
+Generating new QMS hybrid finality proofs currently requires access to the relevant Casimir and Reth node data, either directly or through a proof provider. Once a proof has been produced, Witness can verify it locally without running a full node or trusting an RPC provider's finality assertion.
+
+- **Proof generation:** Collects raw Casimir finality bundles, SSZ inclusion branches, EVM headers, and transaction/receipt or EIP-1186 proofs from node data (public Ethereum JSON-RPC alone does not expose all required hybrid finality evidence).
+- **Proof distribution:** Portable JSON evidence packages can be relayed, archived, or served via the optional local Proof Gateway without granting signing authority or trust.
+- **Offline proof verification:** Witness independently validates the trust anchor, hybrid signature, SSZ binding, header, and Merkle proofs locally in Node.js or a zero-CDN browser.
+- **Historical finality vs. current chain head:** A valid proof authenticates committed historical finality (`historical_only: true`, `implies_current_head: false`); it does not establish the latest network head or imply trustless BFT quorum finality.
+
 ## Architecture
 
 ```mermaid
@@ -42,7 +51,7 @@ npm run build:site
 npm test
 ```
 
-- **Live Demo (HTTPS):** Open [https://witness-qms.vercel.app/](https://witness-qms.vercel.app/) directly in your browser. For the developer console, use [https://witness-qms.vercel.app/console/index.html](https://witness-qms.vercel.app/console/index.html) (under Vercel's current `trailingSlash: false` setting, `/console/` redirects to `/console`, which breaks relative asset paths; the homepage button already links to `console/index.html`).
+- **Live Demo (HTTPS):** Open [https://witness-qms.vercel.app/](https://witness-qms.vercel.app/) directly in your browser. The Advanced Console is served at [https://witness-qms.vercel.app/console/index.html](https://witness-qms.vercel.app/console/index.html) (`/console` and `/console/` redirect permanently to `/console/index.html`).
 - **Demo Video:** `witness-qms-v0.4.0-rc.11-live-demo.webm` (`57.8 s`, silent WebM recorded directly on the live HTTPS deployment; see [docs/DEMO_NARRATION_AND_SHOTLIST.md](docs/DEMO_NARRATION_AND_SHOTLIST.md)).
 - **Local preview:** `npm run preview:site` (serves `site/` strictly on `127.0.0.1` with an ephemeral port).
   - `site/index.html` — **Witness Proof Seal** homepage (hash-derived seal, optional expected tx hash binding, Alter/Restore tamper toggle, read-only EIP-6963 / EIP-1193 wallet lifecycle with passive reload restore and focus sync, offline watch-only mode, sanitized export).
@@ -134,13 +143,13 @@ Additional dry-run integration examples live in [examples/integrations/](example
 - **Full regression suite:** `npm test` (`115/115` passing — core, RC2–RC11 hardening, export security, wallet lifecycle)
 - **Deterministic double build:** `npm run build:site` produces identical SHA-256 digests for `site/seal.js` and `site/console/dist/witness.js` (unchanged from RC9/RC10)
 - **Manifest verification:** `npm run verify:manifests` (`root` and `builder-pack`)
-- **Browser wallet testing note:** Automated wallet checks and headless Microsoft Edge CDP QA use deterministic EIP-6963 mock providers. **Separately, on `2026-12-25`, the repository owner confirmed completing the real MetaMask smoke tests successfully on `https://witness-qms.vercel.app/`.** (Rabby was not separately reported.)
+- **Browser wallet testing note:** Automated wallet checks and headless Microsoft Edge CDP QA use deterministic EIP-6963 mock providers. **Separately, on `2026-12-25`, the repository owner confirmed completing the real MetaMask smoke tests successfully on `https://witness-qms.vercel.app/`.** (Rabby has not been separately verified.)
 
 ## Trust Assumptions & Explicit Limitations
 
 Witness verifies evidence **independently of the RPC provider**, under its pinned trust anchor. It does **not** claim:
 
-- **Trustless BFT quorum finality** — QMS Testnet 2 currently relies on a **single authorized CFT finalizer** pinned in `genesis.ssz` (`SHA-256: 8d9ce71167ab1ab73e271db8e99945923b309e9f13532ff4698054c61a0f1cbc`).
+- **Trustless BFT quorum finality** — On QMS Testnet 2, Witness pins the authorized finalizer public key (`SHA-256: 8d9ce71167ab1ab73e271db8e99945923b309e9f13532ff4698054c61a0f1cbc`), extracted from the pinned `genesis.ssz` file (`SHA-256: a259d9f51f788811e97a52eec7a5d08c2c7dbb172d9c0bffb2d6109cbfd778b1`). This single authorized CFT finalizer is distinct from hybrid signature verification and execution block binding, and is **not** trustless BFT quorum finality.
 - **Post-quantum user accounts** — Testnet 2 user accounts use standard secp256k1.
 - **Current head freshness** — Historical proofs are `historical_only: true` (`implies_current_head: false`); reverted transactions (`status: 0`) can still be finalized.
 - **Live proof availability via public RPC** — Public `eth_getProof(finalized)` returns error `4444`; local archive Reth with `--rpc.eth-proof-window=64` is required to capture finalized state proofs.
@@ -154,7 +163,7 @@ Please review [SECURITY.md](SECURITY.md) before reporting vulnerabilities. Never
 
 ## License & Third-Party Notices
 
-- **Project license:** [Apache License 2.0](LICENSE) (`"private": true` in `package.json` to prevent accidental npm publication).
+- **Project license:** Licensed under the Apache License, Version 2.0 ([LICENSE](LICENSE)). `package.json` keeps `"private": true` separately to prevent accidental npm publication.
 - **Third-party licenses & asset review:** See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [docs/THIRD_PARTY_INVENTORY.md](docs/THIRD_PARTY_INVENTORY.md). Note that four `@ethereumjs/*` runtime dependencies use **MPL-2.0**.
 
 ## Documentation Index
@@ -169,6 +178,7 @@ Please review [SECURITY.md](SECURITY.md) before reporting vulnerabilities. Never
 - [Coverage Matrix](docs/COVERAGE_MATRIX.md)
 - [Test Evidence](docs/TEST_EVIDENCE.txt)
 - [Owner Wallet Smoke Checklist (MetaMask owner-confirmed)](docs/OWNER_WALLET_SMOKE_CHECKLIST.md)
-- [Builder Program Application Draft (Unsent)](docs/BUILDER_APPLICATION_DRAFT.md)
+- [Builder Program Project Overview](docs/BUILDER_APPLICATION_DRAFT.md)
+- [Adoption & Usage Report](docs/ADOPTION.md)
 - [Changelog](CHANGELOG.md)
 - [Contributing](CONTRIBUTING.md)

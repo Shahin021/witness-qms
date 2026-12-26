@@ -43,7 +43,7 @@ The homepage technology ribbon includes local static marks (no remote CDN loads)
 
 ## Public On-Chain Fixtures & Genesis Data
 
-- `fixtures/genesis.ssz` — Public QMS Testnet 2 genesis state (`SHA-256: 8d9ce71167ab1ab73e271db8e99945923b309e9f13532ff4698054c61a0f1cbc`). Confirm redistribution status with QMS Network if required.
+- `fixtures/genesis.ssz` — Public QMS Testnet 2 genesis state (`526,492` bytes, `SHA-256: a259d9f51f788811e97a52eec7a5d08c2c7dbb172d9c0bffb2d6109cbfd778b1`). The authorized finalizer public key extracted from offset `524,468` (`1,344` bytes) has `SHA-256: 8d9ce71167ab1ab73e271db8e99945923b309e9f13532ff4698054c61a0f1cbc`. Confirm redistribution status with QMS Network if required.
 - `vectors/original/*`, `vectors/upgraded/*`, `vectors/tx-evidence/*`, `vectors/state-proofs/*` — Public on-chain QMS Testnet 2 block headers, transaction `#186`, block `#155407`, and state proof `#5468` evidence (captured from public chain data / local QMS Testnet 2 nodes). Contains no private user keys, seed phrases, or private credentials.
 
 ## Verbatim Runtime & Bundled Dependency Licenses

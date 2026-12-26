@@ -1,6 +1,6 @@
 # Witness v0.4.0-rc.10 — Wallet Lifecycle Audit & Remediation Report
 
-**Status:** `CONDITIONAL GO` (all reproduced wallet lifecycle defects fixed and verified via unit/DOM mocks and real Microsoft Edge headless QA with EIP-6963 mocks; **real MetaMask/Rabby browser extension verification remains `OWNER_REQUIRED`**).
+**Historical RC10 Status:** `CONDITIONAL GO` at RC10 release (all reproduced wallet lifecycle defects fixed and verified via unit/DOM mocks and real Microsoft Edge headless QA with EIP-6963 mocks; at RC10 time real MetaMask/Rabby extension testing was `OWNER_REQUIRED`. See Section 6 for the subsequent post-deployment `v0.4.0-rc.11` update: owner-confirmed MetaMask PASS; Rabby not separately verified).
 
 ## 1. Reproduced Defects on Unmodified `v0.4.0-rc.9`
 
@@ -58,4 +58,4 @@ No signing (`personal_sign`, `eth_sign*`), transfers (`eth_send*`), automatic ne
 ## 6. Post-Deployment Owner Update (`v0.4.0-rc.11`, `2026-12-25`)
 
 - Automated verification above reflects unit/DOM mocks and Edge headless CDP mock providers only.
-- Separately, after deployment to `https://witness-qms.vercel.app/`, the repository owner confirmed completing real MetaMask browser extension smoke tests successfully (`owner-confirmed`). Rabby was not separately reported.
+- Separately, after deployment to `https://witness-qms.vercel.app/`, the repository owner confirmed completing real MetaMask browser extension smoke tests successfully (`owner-confirmed`). Rabby has not been separately verified.

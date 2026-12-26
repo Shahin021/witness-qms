@@ -6,6 +6,10 @@
   "buildCommand": "npm run build:site",
   "cleanUrls": false,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/console", "destination": "/console/index.html", "permanent": true },
+    { "source": "/console/", "destination": "/console/index.html", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

@@ -1,6 +1,6 @@
 # Owner Wallet Smoke Checklist — Real Extensions
 
-> **Status:** **Owner-confirmed PASSED for MetaMask** on `https://witness-qms.vercel.app/` (`2026-12-25`). Rabby was not separately reported.
+> **Status:** **Owner-confirmed PASSED for MetaMask** on `https://witness-qms.vercel.app/` (`2026-12-25`). Rabby has not been separately verified.
 > Automated QA tests **only** deterministic EIP-6963 mock providers and the no-extension fallback, so owner-confirmed real extension results are tracked separately from automated mock/CDP results.
 
 ## Completion Record
@@ -9,7 +9,7 @@
 - **Origin tested:** `https://witness-qms.vercel.app/` (`v0.4.0-rc.11`)
 - **Reported by:** Repository owner (`owner-confirmed`, not independently replayed inside the automated headless environment)
 - **Wallet tested:** Real MetaMask browser extension (passed)
-- **Not separately reported:** Rabby browser extension
+- **Not separately verified:** Rabby and additional browser wallet extensions (future compatibility testing target)
 
 ## Safety Rules Before Starting
 

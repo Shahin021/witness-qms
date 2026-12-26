@@ -1,4 +1,4 @@
-# Witness `v0.4.0-rc.9` — Coverage Matrix (A / B / C / D)
+# Witness `v0.4.0-rc.11` — Coverage Matrix (A / B / C / D)
 
 ## A. Genuinely Verified (Live QMS Testnet 2 Cryptographic Fixtures)
 
@@ -20,7 +20,7 @@
 |---|---|---|
 | **EIP-2930 type `0x1` AccessList tx & receipt** | `src/evm/transaction.js`, `src/evm/receipt.js`, `test/v040-rc7-hardening.test.mjs` | **No genuine type `0x1` fixture exists in the archive.** Verified via specification-based regression test (`RC7-02`): canonical `0x01` serialization, decoding, hash, accessList preservation, receipt encoding/decoding, and MPT inclusion. |
 | **EIP-7702 type `0x4` SetCode tx & receipt** | `src/evm/transaction.js`, `src/evm/receipt.js`, `src/tx-evidence.js` | Verified against synthetic spec vectors (`RC4-06`, `RC4-07`, `RC5-04`), including mixed `0x0`/`0x2`/`0x4` block trie reconstruction. Always reports `execution_verified: false`. No live type-4 tx found. |
-| Read-only EIP-6963 / EIP-1193 wallet & watch mode | `home/wallet.mjs`, `home/wallet.test.mjs` | Automated tests verify deterministic mock providers (dedup, reject, pending race, locked wallet, wrong chain, account/network switch, local disconnect, watch match/non-match, invalid proof clearing). Real MetaMask smoke tests on `https://witness-qms.vercel.app/` were owner-confirmed PASSED (`2026-12-25`); Rabby was not separately reported. |
+| Read-only EIP-6963 / EIP-1193 wallet & watch mode | `home/wallet.mjs`, `home/wallet.test.mjs` | Automated tests verify deterministic mock providers (dedup, reject, pending race, locked wallet, wrong chain, account/network switch, local disconnect, watch match/non-match, invalid proof clearing). Real MetaMask smoke tests on `https://witness-qms.vercel.app/` were owner-confirmed PASSED (`2026-12-25`); Rabby has not been separately verified. |
 | Content-addressed Proof Cache (`witness-cache-v2`) | `src/cache.js` | TOCTOU-safe synchronous snapshot + freeze, `fsync` atomic persistence, corruption rejection. |
 | Persistent Resumable Proof Indexer (`witness-index-v2`) | `src/indexer.js` | Cascade retention, persisted `untrusted_hint` schema, `fsync` rollback, `getCoverage()`. |
 | Automatic Proof Discovery & Local Gateway (OpenAPI 3.1) | `src/discovery.js`, `src/gateway.js`, `src/client.js` | Abortable body parsing, HTTP `422` mixed-batch client derivation, `location.tx_evidence` verification, `/v1/index/coverage`, CORS allowlist, redacted errors. |
@@ -40,5 +40,5 @@
 | Public RPC `eth_getProof` on `finalized` | `https://rpc.testnet.qms.finance` (dRPC) returns `code: 4444` on `finalized`. | QMS / dRPC enabling `--rpc.eth-proof-window` (e.g. `64`) on public nodes. |
 | Genuine live `0x1` & `0x4` transaction fixtures | No `0x1` tx in archive (`#155407` has `15×0x0`, `73×0x2`; `#186` is `0x2`); no live `0x4` tx found in bounded scans. | Genuine finalized type-1 / type-4 transaction hashes on QMS Testnet 2. |
 | Afgjort BFT finality & validator key rotation | Official specs, SSZ wire formats, quorum/stake rules, and conformance vectors are unpublished. | Authoritative specifications listed in [AFGJORT_AND_KEY_ROTATION_READINESS.md](AFGJORT_AND_KEY_ROTATION_READINESS.md). |
-| Real browser extension smoke tests | Automated environment has no disposable extension profile. | Real MetaMask smoke tests on `https://witness-qms.vercel.app/`: **owner-confirmed PASSED (`2026-12-25`)**. Rabby not separately reported. See [OWNER_WALLET_SMOKE_CHECKLIST.md](OWNER_WALLET_SMOKE_CHECKLIST.md). |
+| Additional real browser extension testing | Automated environment has no disposable extension profile. | Real MetaMask smoke tests on `https://witness-qms.vercel.app/`: **owner-confirmed PASSED (`2026-12-25`)**. Rabby and additional wallet providers have not been separately verified. See [OWNER_WALLET_SMOKE_CHECKLIST.md](OWNER_WALLET_SMOKE_CHECKLIST.md). |
 | External security audit | No independent professional audit performed. | Project is licensed under **Apache-2.0** (`private: true`); third-party security audit remains future work. |

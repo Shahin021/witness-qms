@@ -23,7 +23,7 @@
 | `esbuild` | `0.25.0` | Deterministic browser bundle builds (`site/seal.js`, `web/dist/witness.js`) |
 | `typescript` | `5.8.3` | Strict TypeScript declaration checking (`tsc --noEmit`) |
 
-All transitive dependencies are pinned in `package-lock.json` (`lockfileVersion: 3`). Check individual upstream package licenses in `node_modules/<pkg>/LICENSE` before public redistribution or selecting an incompatible license.
+All transitive dependencies are pinned in `package-lock.json` (`lockfileVersion: 3`). Upstream package licenses are preserved verbatim in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
 ## Visual Brand Marks (`home/marks/` -> `site/marks/`)
 
@@ -39,4 +39,4 @@ The homepage technology ribbon includes local static copies of the following mar
 | `reth.png` | Reth | Review Paradigm Reth brand/logo usage guidelines. |
 | `docker.svg` | Docker | Review Docker brand guidelines for logo display. |
 
-**Note:** No redistribution permission is fabricated or assumed here. The owner should verify trademark/attribution compliance before publishing the static demo site publicly.
+**Note:** No trademark ownership or redistribution license grant is fabricated or assumed here. Review upstream trademark/attribution terms as needed.

@@ -1,4 +1,6 @@
-# Witness — Two-Minute Demo Walkthrough (`v0.4.0-rc.6`)
+# Witness — Two-Minute Offline Demo Walkthrough (`v0.4.0-rc.6`, Historical)
+
+> **Version note:** This CLI walkthrough was authored at `v0.4.0-rc.6` (`92/92` tests at that time). The current published pre-release is `v0.4.0-rc.11` (`115/115` tests); live HTTPS demo recording details are in [DEMO_NARRATION_AND_SHOTLIST.md](DEMO_NARRATION_AND_SHOTLIST.md).
 
 Every step runs **100% offline** using genuine QMS Testnet 2 cryptographic fixtures bundled in this repository. No Docker, node resync, wallets, or external requests are required.
 
@@ -59,7 +61,7 @@ Demonstrates fail-closed behavior: valid finality on block `#186` alone does **n
 
 ## 6. Inspect NIST ACVP FIPS 204 ML-DSA-44 Evidence (~10s)
 
-Open `docs/NIST_ACVP_FIPS204_EVIDENCE.json`: **25/25** `keyGen`, **60/60** applicable `sigGen`, and **30/30** applicable `sigVer` vectors passed against `@noble/post-quantum@0.8.1`.
+Open `docs/NIST_ACVP_FIPS204_EVIDENCE.json` (historical `v0.4.0-rc.5` evidence record): **25/25** `keyGen`, **60/60** applicable `sigGen`, and **30/30** applicable `sigVer` vectors (`115/115` total applicable vectors) passed against `@noble/post-quantum@0.8.1`. This is **not** FIPS certification.
 
 ## 7. Open the Zero-CDN Browser Console (~25s)
 

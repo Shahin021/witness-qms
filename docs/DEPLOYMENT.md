@@ -1,4 +1,6 @@
-# Witness `v0.4.0-rc.5` — Deployment & Security Guide
+# Witness — Gateway Deployment & Security Guide (`v0.4.0-rc.11`)
+
+> **Version note:** Originally authored at `v0.4.0-rc.5`; wire/evidence schema versions remain `0.4.0-rc.5`. Static frontend deployment is configured via `vercel.json`.
 
 ## Localhost Default & DoS Controls
 
